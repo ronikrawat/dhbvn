@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { DISTRICTS } from '@/lib/district';
-import { routeForDistrictId } from '@/lib/district-slug';
-import { Phone, ExternalLink, HelpCircle, MapPin, Zap } from 'lucide-react';
+import { routeForDistrictId, slugFor } from '@/lib/district-slug';
+import { WAVE1_SECTORS, getSectorsForDistrict } from '@/lib/sectors';
+import { SITE_URL } from '@/lib/dhbvn-config';
+import { Phone, ExternalLink, HelpCircle, MapPin, Zap, ShieldAlert, Code2 } from 'lucide-react';
 
 interface SeoFooterProps {
   currentDistrictName?: string;
@@ -77,7 +79,7 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
               href="tel:1912"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary-500/20 hover:bg-primary-500/30 text-primary-300 border border-primary-500/40 text-xs font-semibold font-mono transition-colors"
@@ -85,6 +87,13 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
               <Phone className="w-3.5 h-3.5" />
               Toll-Free: 1912
             </a>
+            <Link
+              href="/dhbvn-complaint"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 text-xs font-medium transition-colors"
+            >
+              <ShieldAlert className="w-3.5 h-3.5" />
+              1912 &amp; CGRF Guide
+            </Link>
             <a
               href="https://dhbvn.org.in"
               target="_blank"
@@ -97,6 +106,41 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
           </div>
         </div>
       </div>
+
+      {/* ── Sector & Colony Hub-and-Spoke Links (Wave 1) ── */}
+      {(() => {
+        const currentSlug = currentDistrictName ? slugFor(currentDistrictName) : '';
+        const localSectors = getSectorsForDistrict(currentSlug);
+        const sectorsToShow = localSectors.length > 0 ? localSectors : WAVE1_SECTORS.slice(0, 12);
+        const heading = localSectors.length > 0
+          ? `${currentDistrictName} Sector & Colony Power Cut Trackers`
+          : 'Popular Gurugram, Faridabad & Hisar Sector Trackers';
+
+        return (
+          <div className="mb-10">
+            <div className="flex items-center gap-2 mb-4">
+              <Zap className="w-4 h-4 text-primary-400" />
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-400">
+                {heading}
+              </h2>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+              {sectorsToShow.map((s) => (
+                <Link
+                  key={`${s.districtSlug}-${s.slug}`}
+                  href={`/${s.districtSlug}/${s.slug}`}
+                  className="px-3 py-2 rounded-md border border-neutral-800/80 bg-neutral-900/40 text-xs text-neutral-400 hover:text-foreground hover:border-primary-500/40 transition-colors flex items-center justify-between gap-2"
+                >
+                  <span className="truncate">
+                    {localSectors.length > 0 ? s.name : `${s.name}, ${s.districtName}`}
+                  </span>
+                  <span className="text-[10px] font-mono text-primary-400/70 shrink-0">Live</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ── District Directory (Internal Link Graph for Crawlers) ── */}
       <div className="mb-12">
@@ -151,6 +195,22 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* ── RWA Embeddable Widget Snippet ── */}
+      <div className="rounded-lg border border-neutral-800 bg-neutral-900/40 p-4">
+        <div className="flex items-center gap-2 mb-2">
+          <Code2 className="w-4 h-4 text-primary-400" />
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-300">
+            RWA &amp; Society Portal Widget ({currentDistrictName || 'Faridabad'})
+          </h2>
+        </div>
+        <p className="text-xs text-neutral-400 mb-2">
+          Embed live {currentDistrictName || 'Faridabad'} DHBVN power outage status on your RWA website or colony noticeboard:
+        </p>
+        <pre className="text-[11px] font-mono text-primary-300 bg-neutral-950 border border-neutral-800 rounded p-2.5 overflow-x-auto select-all">
+{`<iframe src="${SITE_URL}/embed/${slugFor(currentDistrictName || 'Faridabad')}" width="100%" height="260" style="border:0;border-radius:8px;" loading="lazy" title="DHBVN Live Power Status"></iframe>`}
+        </pre>
       </div>
     </section>
   );

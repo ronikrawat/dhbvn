@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     'Gurgaon power cut',
     'Gurugram electricity outage',
     'Hisar power cut',
-    'Rohtak power outage',
+    'DHBVN complaint 1912',
     'DHBVN feeder status',
     'Dakshin Haryana Bijli Vitran Nigam',
   ],

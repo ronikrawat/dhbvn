@@ -7,7 +7,7 @@ const nextConfig = {
       {
         source: '/rohtak',
         destination: '/',
-        permanent: false,
+        permanent: true,
       },
     ];
   },

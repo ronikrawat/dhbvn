@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/dhbvn-config';
 import { NON_FARIDABAD_SLUGS } from '@/lib/district-slug';
+import { WAVE1_SECTORS } from '@/lib/sectors';
 
 export const revalidate = 3600;
 
@@ -13,6 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: 'hourly' as const,
     priority: 0.8,
+  }));
+
+  const sectorPages: MetadataRoute.Sitemap = WAVE1_SECTORS.map((s) => ({
+    url: `${baseUrl}/${s.districtSlug}/${s.slug}`,
+    lastModified: now,
+    changeFrequency: 'hourly' as const,
+    priority: 0.75,
   }));
 
   const historyPages: MetadataRoute.Sitemap = [
@@ -37,7 +45,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'hourly' as const,
       priority: 1.0,
     },
+    {
+      url: `${baseUrl}/dhbvn-complaint`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
     ...districtPages,
+    ...sectorPages,
     ...historyPages,
   ];
 }

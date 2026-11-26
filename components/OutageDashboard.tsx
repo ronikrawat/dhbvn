@@ -17,6 +17,7 @@ import { PulseDot } from '@/components/ui/PulseDot';
 import { routeForDistrictId } from '@/lib/district-slug';
 import { useRemoteData } from '@/lib/use-remote-data';
 import { SeoFooter } from '@/components/SeoFooter';
+import { OutageAlertButton } from '@/components/OutageAlertButton';
 
 const FEED_REFRESH_MS = 5 * 60 * 1000;
 const NO_OUTAGES: DHBVNData[] = [];
@@ -164,7 +165,12 @@ export default function OutageDashboard({ initialDistrictId = '10' }: OutageDash
               <span className="text-neutral-700">/</span>
               <span className="text-neutral-500">DHBVN feed</span>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <OutageAlertButton
+                districtId={Number(selectedDistrict)}
+                label={currentDistrictName}
+                storageKey={`district_${selectedDistrict}`}
+              />
               <button
                 onClick={handleViewHistory}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm eyebrow text-neutral-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all"
