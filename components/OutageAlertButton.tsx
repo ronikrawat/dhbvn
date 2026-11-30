@@ -9,7 +9,7 @@ interface OutageAlertButtonProps {
   storageKey: string;
 }
 
-export function OutageAlertButton({ districtId, label, storageKey }: OutageAlertButtonProps) {
+export function OutageAlertButton({ label, storageKey }: OutageAlertButtonProps) {
   const [supported, setSupported] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -17,9 +17,13 @@ export function OutageAlertButton({ districtId, label, storageKey }: OutageAlert
   useEffect(() => {
     if (typeof window !== 'undefined' && 'Notification' in window) {
       setSupported(true);
-      const saved = localStorage.getItem(`dhbvn_alert_${storageKey}`);
-      if (saved === '1' && Notification.permission === 'granted') {
-        setSubscribed(true);
+      try {
+        const saved = window.localStorage.getItem(`dhbvn_alert_${storageKey}`);
+        if (saved === '1' && Notification.permission === 'granted') {
+          setSubscribed(true);
+        }
+      } catch {
+        // localStorage may be blocked in sandboxed iframes or strict private mode
       }
     }
   }, [storageKey]);
@@ -28,7 +32,11 @@ export function OutageAlertButton({ districtId, label, storageKey }: OutageAlert
     if (!supported) return;
 
     if (subscribed) {
-      localStorage.removeItem(`dhbvn_alert_${storageKey}`);
+      try {
+        window.localStorage.removeItem(`dhbvn_alert_${storageKey}`);
+      } catch {
+        // ignore storage errors
+      }
       setSubscribed(false);
       setStatusMsg('Alerts paused');
       setTimeout(() => setStatusMsg(null), 2500);
@@ -40,8 +48,11 @@ export function OutageAlertButton({ districtId, label, storageKey }: OutageAlert
       : await Notification.requestPermission();
 
     if (perm === 'granted') {
-      localStorage.setItem(`dhbvn_alert_${storageKey}`, JSON.stringify({ districtId, label, enabledAt: Date.now() }));
-      localStorage.setItem(`dhbvn_alert_${storageKey}`, '1');
+      try {
+        window.localStorage.setItem(`dhbvn_alert_${storageKey}`, '1');
+      } catch {
+        // ignore storage errors
+      }
       setSubscribed(true);
       setStatusMsg('Browser alerts active');
       new Notification(`DHBVN Alerts Enabled — ${label}`, {

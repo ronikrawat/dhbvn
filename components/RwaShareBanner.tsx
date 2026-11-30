@@ -39,7 +39,11 @@ export function RwaShareBanner(): React.ReactElement | null {
       const timer = setTimeout(() => {
         setVisible(true);
         // Mark as seen for this week
-        localStorage.setItem(STORAGE_KEY, String(now));
+        try {
+          localStorage.setItem(STORAGE_KEY, String(now));
+        } catch {
+          // ignore storage errors
+        }
       }, 2500);
 
       return () => clearTimeout(timer);
