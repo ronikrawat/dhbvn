@@ -19,12 +19,14 @@ export type DhbvnFormat = 'json' | 'md';
 
 const CACHE_HEADERS = {
   'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=60',
+  'Access-Control-Allow-Origin': '*',
 } as const;
 
 // Errors/redirects are cheap but still invocations — cache them briefly so a
 // bot hammering a bad URL is absorbed by the CDN.
 const SHORT_CACHE_HEADERS = {
   'Cache-Control': 'public, s-maxage=60',
+  'Access-Control-Allow-Origin': '*',
 } as const;
 
 const PATHS: Record<DhbvnFormat, string> = { json: '/api/dhbvn', md: '/api/dhbvn/md' };
