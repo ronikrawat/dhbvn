@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/dhbvn-config';
-import { NON_FARIDABAD_SLUGS } from '@/lib/district-slug';
+import { ALL_DISTRICT_SLUGS } from '@/lib/district-slug';
 import { WAVE1_SECTORS } from '@/lib/sectors';
 
 export const revalidate = 3600;
@@ -9,11 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const baseUrl = SITE_URL.replace(/\/+$/, '');
 
-  const districtPages: MetadataRoute.Sitemap = NON_FARIDABAD_SLUGS.map((slug) => ({
+  const districtPages: MetadataRoute.Sitemap = ALL_DISTRICT_SLUGS.map((slug) => ({
     url: `${baseUrl}/${slug}`,
     lastModified: now,
     changeFrequency: 'hourly' as const,
-    priority: 0.8,
+    priority: slug === 'faridabad' || slug === 'gurugram' ? 0.9 : 0.8,
   }));
 
   const sectorPages: MetadataRoute.Sitemap = WAVE1_SECTORS.map((s) => ({
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'hourly' as const,
       priority: 0.7,
     },
-    ...NON_FARIDABAD_SLUGS.map((slug) => ({
+    ...ALL_DISTRICT_SLUGS.map((slug) => ({
       url: `${baseUrl}/${slug}/history`,
       lastModified: now,
       changeFrequency: 'hourly' as const,

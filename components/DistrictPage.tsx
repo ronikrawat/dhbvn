@@ -1,14 +1,34 @@
 import OutageDashboardLoader from '@/components/OutageDashboardLoader';
 import { SITE_URL } from '@/lib/dhbvn-config';
-import { District, FARIDABAD_ID, slugFor } from '@/lib/district-slug';
+import { District, slugFor } from '@/lib/district-slug';
+import { DHBVNData, fetchAllDHBVNRawRows, filterActiveOutages } from '@/lib/dhbvn-api';
+import { buildQuickAnswer } from '@/lib/quickAnswer';
 
 interface DistrictPageProps {
   district: District;
 }
 
-export default function DistrictPage({ district }: DistrictPageProps) {
-  const isFaridabad = district.id === FARIDABAD_ID;
-  const canonical = isFaridabad ? `${SITE_URL}/` : `${SITE_URL}/${slugFor(district.name)}`;
+async function getInitialOutages(districtId: number): Promise<DHBVNData[]> {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const raw = await Promise.race([
+      fetchAllDHBVNRawRows(String(districtId)),
+      new Promise<DHBVNData[]>((resolve) => {
+        controller.signal.addEventListener('abort', () => resolve([]));
+      }),
+    ]);
+    clearTimeout(timer);
+    return filterActiveOutages(raw);
+  } catch {
+    return [];
+  }
+}
+
+export default async function DistrictPage({ district }: DistrictPageProps) {
+  const canonical = `${SITE_URL}/${slugFor(district.name)}`;
+  const initialData = await getInitialOutages(district.id);
+  const quickAnswer = buildQuickAnswer(district.name, initialData);
 
   const datasetSchema = {
     '@context': 'https://schema.org',
@@ -40,12 +60,10 @@ export default function DistrictPage({ district }: DistrictPageProps) {
     ],
   };
 
-  const breadcrumbItems = isFaridabad
-    ? [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }]
-    : [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: district.name, item: canonical },
-      ];
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: district.name, item: canonical },
+  ];
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -99,7 +117,14 @@ export default function DistrictPage({ district }: DistrictPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <OutageDashboardLoader initialDistrictId={String(district.id)} />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <p className="text-xs text-neutral-400 bg-neutral-900/50 border border-neutral-800/80 rounded-sm px-3.5 py-2.5 leading-relaxed">
+          <strong className="text-primary-300 font-mono">Quick Status ({district.name}):</strong>{' '}
+          {quickAnswer}
+        </p>
+      </div>
+
+      <OutageDashboardLoader initialDistrictId={String(district.id)} initialData={initialData} />
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { OutageLoadingSkeleton } from '@/components/ui/skeleton';
+import type { DHBVNData } from '@/lib/dhbvn-api';
 
 const OutageDashboard = dynamic(
   () => import('@/components/OutageDashboard'),
@@ -10,8 +11,9 @@ const OutageDashboard = dynamic(
 
 interface OutageDashboardLoaderProps {
   initialDistrictId?: string;
+  initialData?: DHBVNData[];
 }
 
-export default function OutageDashboardLoader({ initialDistrictId }: OutageDashboardLoaderProps = {}) {
-  return <OutageDashboard initialDistrictId={initialDistrictId} />;
+export default function OutageDashboardLoader({ initialDistrictId, initialData }: OutageDashboardLoaderProps = {}) {
+  return <OutageDashboard initialDistrictId={initialDistrictId} initialData={initialData} />;
 }

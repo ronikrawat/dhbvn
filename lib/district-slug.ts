@@ -24,12 +24,13 @@ export function districtFromId(id: number): District | null {
   return d ? { id: d.id, name: d.name } : null;
 }
 
+export const ALL_DISTRICT_SLUGS: string[] = DISTRICTS.map(d => slugFor(d.name));
+
 export const NON_FARIDABAD_SLUGS: string[] = DISTRICTS
   .filter(d => d.id !== FARIDABAD_ID)
   .map(d => slugFor(d.name));
 
 export function routeForDistrictId(id: number): string {
-  if (id === FARIDABAD_ID) return '/';
   const d = districtFromId(id);
   return d ? `/${slugFor(d.name)}` : '/';
 }

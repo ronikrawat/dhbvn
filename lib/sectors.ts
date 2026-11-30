@@ -1,5 +1,15 @@
 export interface SectorDef {
-  districtSlug: 'gurugram' | 'faridabad' | 'hisar';
+  districtSlug:
+    | 'gurugram'
+    | 'faridabad'
+    | 'hisar'
+    | 'rewari'
+    | 'bhiwani'
+    | 'sirsa'
+    | 'jind'
+    | 'palwal'
+    | 'fatehabad'
+    | 'mahendargarh';
   districtId: number;
   districtName: string;
   slug: string;
@@ -425,6 +435,158 @@ export const WAVE1_SECTORS: SectorDef[] = [
     landmarks: 'Sector 21P, Barwala Road, Mirzapur Road',
     gridNote: 'Northern Hisar HUDA sector under No. 1 Hisar division.',
     matchTokens: ['SEC-21', 'SECTOR-21', 'SECTOR 21'],
+  },
+
+  // ── WAVE 2: REWARI, BHIWANI, SIRSA, JIND, PALWAL, FATEHABAD, MAHENDARGARH ──
+  {
+    districtSlug: 'rewari',
+    districtId: 7,
+    districtName: 'Rewari',
+    slug: 'dharuhera',
+    name: 'Dharuhera',
+    landmarks: 'NH-48 Dharuhera Industrial Area, Sector 6, Bestech City',
+    gridNote: 'Major NH-48 industrial & residential hub under DHBVN Dharuhera division.',
+    matchTokens: ['DHARUHERA'],
+  },
+  {
+    districtSlug: 'rewari',
+    districtId: 7,
+    districtName: 'Rewari',
+    slug: 'bawal',
+    name: 'Bawal',
+    landmarks: 'IMT Bawal, Delhi-Jaipur Highway, Bawal Town',
+    gridNote: 'Served by DHBVN Bawal sub-division with dedicated industrial & urban 11kV feeders.',
+    matchTokens: ['BAWAL'],
+  },
+  {
+    districtSlug: 'rewari',
+    districtId: 7,
+    districtName: 'Rewari',
+    slug: 'city-rewari',
+    name: 'Rewari City & Sectors',
+    landmarks: 'Sector 1, Sector 3, Sector 4, Brass Market, Circular Road',
+    gridNote: 'Served under City 1 Rewari & City 2 Rewari sub-divisions.',
+    matchTokens: ['REWARI', 'SEC-3', 'SEC-4', 'SECTOR-3', 'SECTOR-4'],
+  },
+  {
+    districtSlug: 'bhiwani',
+    districtId: 5,
+    districtName: 'Bhiwani',
+    slug: 'city-bhiwani',
+    name: 'Bhiwani City & Sectors',
+    landmarks: 'Sector 13, Sector 23, Hansi Gate, Rohtak Gate, Ghanta Ghar',
+    gridNote: 'Served by City Bhiwani division and S/U No. 1 & 2 sub-divisions.',
+    matchTokens: ['BHIWANI', 'SEC-13', 'SEC-23'],
+  },
+  {
+    districtSlug: 'bhiwani',
+    districtId: 5,
+    districtName: 'Bhiwani',
+    slug: 'tosham',
+    name: 'Tosham',
+    landmarks: 'Tosham Main Bazar, Tosham-Hisar Road, Khanak belt',
+    gridNote: 'Managed under Tosham-I & Tosham-II DHBVN sub-divisions.',
+    matchTokens: ['TOSHAM'],
+  },
+  {
+    districtSlug: 'sirsa',
+    districtId: 3,
+    districtName: 'Sirsa',
+    slug: 'city-sirsa',
+    name: 'Sirsa City & Sectors',
+    landmarks: 'Sector 20, HUDA Sector 19, Rania Road, Barnala Road',
+    gridNote: 'Core urban grid under City Sirsa & I/A Sirsa sub-divisions.',
+    matchTokens: ['SIRSA', 'SEC-20', 'SECTOR-20'],
+  },
+  {
+    districtSlug: 'sirsa',
+    districtId: 3,
+    districtName: 'Sirsa',
+    slug: 'dabwali',
+    name: 'Mandi Dabwali',
+    landmarks: 'Dabwali Grain Market, Bathinda Road, Chautala Road',
+    gridNote: 'Managed by DHBVN Dabwali division.',
+    matchTokens: ['DABWALI'],
+  },
+  {
+    districtSlug: 'jind',
+    districtId: 1,
+    districtName: 'Jind',
+    slug: 'city-jind',
+    name: 'Jind City & Urban Estate',
+    landmarks: 'Urban Estate Jind, Sector 7–11, Patiala Chowk, Gohana Road',
+    gridNote: 'Served by DHBVN Jind & S/U-I/II Jind sub-divisions.',
+    matchTokens: ['JIND', 'URBAN ESTATE'],
+  },
+  {
+    districtSlug: 'jind',
+    districtId: 1,
+    districtName: 'Jind',
+    slug: 'narwana',
+    name: 'Narwana',
+    landmarks: 'Narwana Town, Patiala Road, Railway Road',
+    gridNote: 'Served under City Narwana & S/U Narwana sub-divisions.',
+    matchTokens: ['NARWANA'],
+  },
+  {
+    districtSlug: 'palwal',
+    districtId: 11,
+    districtName: 'Palwal',
+    slug: 'palwal-city',
+    name: 'Palwal City & Sector 2',
+    landmarks: 'HUDA Sector 2 Palwal, Agra Chowk, New Colony',
+    gridNote: 'Served under Palwal & HUDA Sector-02 DHBVN sub-divisions.',
+    matchTokens: ['PALWAL', 'SECTOR-02', 'SECTOR-2'],
+  },
+  {
+    districtSlug: 'palwal',
+    districtId: 11,
+    districtName: 'Palwal',
+    slug: 'hodal',
+    name: 'Hodal',
+    landmarks: 'Hodal Main Bazar, NH-19 Mathura Road, Hassanpur Road',
+    gridNote: 'Managed under DHBVN Hodal division.',
+    matchTokens: ['HODAL'],
+  },
+  {
+    districtSlug: 'fatehabad',
+    districtId: 2,
+    districtName: 'Fatehabad',
+    slug: 'city-fatehabad',
+    name: 'Fatehabad City & Sector 3',
+    landmarks: 'Sector 3 HUDA, Model Town, Bhattu Road, Hisar Road',
+    gridNote: 'Served by City Fatehabad & S/U Fatehabad sub-divisions.',
+    matchTokens: ['FATEHABAD', 'SECTOR-3'],
+  },
+  {
+    districtSlug: 'fatehabad',
+    districtId: 2,
+    districtName: 'Fatehabad',
+    slug: 'tohana',
+    name: 'Tohana',
+    landmarks: 'Tohana Town, Chandigarh Road, Railway Road',
+    gridNote: 'Managed under DHBVN Tohana division.',
+    matchTokens: ['TOHANA'],
+  },
+  {
+    districtSlug: 'mahendargarh',
+    districtId: 6,
+    districtName: 'Mahendargarh',
+    slug: 'narnaul',
+    name: 'Narnaul',
+    landmarks: 'Narnaul City, HUDA Sector 1, Mahavir Chowk, Singhana Road',
+    gridNote: 'Served under DHBVN Narnaul division & City Narnaul sub-division.',
+    matchTokens: ['NARNAUL'],
+  },
+  {
+    districtSlug: 'mahendargarh',
+    districtId: 6,
+    districtName: 'Mahendargarh',
+    slug: 'mahendragarh-city',
+    name: 'Mahendragarh City',
+    landmarks: 'Mahendragarh Town, Central University belt, Rewari Road',
+    gridNote: 'Managed under City M.Garh & S/U Mahinder Garh sub-divisions.',
+    matchTokens: ['M.GARH', 'MAHINDER GARH'],
   },
 ];
 

@@ -14,6 +14,13 @@ const CIRCLE_FILES: Record<SectorDef['districtSlug'], string[]> = {
   gurugram: ['gurugram-1.json', 'gurugram-2.json'],
   faridabad: ['faridabad.json'],
   hisar: ['hisar.json'],
+  rewari: ['rewari.json'],
+  bhiwani: ['bhiwani.json'],
+  sirsa: ['sirsa.json'],
+  jind: ['jind.json'],
+  palwal: ['palwal.json'],
+  fatehabad: ['fatehabad.json'],
+  mahendargarh: ['narnaul.json'],
 };
 
 /**

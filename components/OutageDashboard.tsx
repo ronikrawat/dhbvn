@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
-import { CheckCircle2, AlertCircle, Download, History, Zap, MapPin } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Download, History, Zap, MapPin, Phone } from 'lucide-react';
 
 import { DHBVNData } from '@/lib/dhbvn-api';
 import { DISTRICT_OPTIONS } from '@/lib/district';
@@ -18,6 +18,7 @@ import { routeForDistrictId } from '@/lib/district-slug';
 import { useRemoteData } from '@/lib/use-remote-data';
 import { SeoFooter } from '@/components/SeoFooter';
 import { OutageAlertButton } from '@/components/OutageAlertButton';
+import { trackEvent } from '@/lib/track';
 
 const FEED_REFRESH_MS = 5 * 60 * 1000;
 const NO_OUTAGES: DHBVNData[] = [];
@@ -30,9 +31,10 @@ type FeedPhase = 'loading' | 'error' | 'clear' | 'active';
 
 interface OutageDashboardProps {
   initialDistrictId?: string;
+  initialData?: DHBVNData[];
 }
 
-export default function OutageDashboard({ initialDistrictId = '10' }: OutageDashboardProps): React.ReactElement {
+export default function OutageDashboard({ initialDistrictId = '10', initialData }: OutageDashboardProps): React.ReactElement {
   const router = useRouter();
   const [selectedDistrict, setSelectedDistrict] = useState(initialDistrictId);
 
@@ -61,7 +63,11 @@ export default function OutageDashboard({ initialDistrictId = '10' }: OutageDash
   // Live feed state machine — see lib/use-remote-data.ts. Polls every 5 min while visible.
   const [feed, retryFeed] = useRemoteData<DHBVNData[]>(
     `/api/dhbvn?district=${selectedDistrict}`,
-    { refreshMs: FEED_REFRESH_MS },
+    {
+      refreshMs: FEED_REFRESH_MS,
+      initialData,
+      initialKey: `/api/dhbvn?district=${initialDistrictId}`,
+    },
   );
   const feedData = feed.status === 'loading' ? undefined : feed.data;
   const data = Array.isArray(feedData) ? feedData : NO_OUTAGES;
@@ -193,8 +199,9 @@ export default function OutageDashboard({ initialDistrictId = '10' }: OutageDash
           {/* Marquee — district name as a board headline */}
           <div className="flex items-end gap-2">
             <MapPin className="w-6 h-6 lg:w-7 lg:h-7 text-neutral-600 mb-1.5 lg:mb-2 shrink-0" />
-            <h1 className="text-4xl lg:text-5xl font-display font-bold tracking-tight leading-none">
+            <h1 className="text-4xl lg:text-5xl font-display font-bold tracking-tight leading-none flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <DistrictSelect value={selectedDistrict} onChange={handleDistrictChange} />
+              <span className="text-lg lg:text-2xl font-medium text-neutral-400">Power Cut Status Today</span>
             </h1>
           </div>
           <p className="text-neutral-500 text-sm mt-3 max-w-2xl">
@@ -336,6 +343,16 @@ export default function OutageDashboard({ initialDistrictId = '10' }: OutageDash
           </p>
         </div>
       </footer>
+      {/* Pinned 1912 tap-to-call chip on mobile */}
+      <a
+        href="tel:1912"
+        onClick={() => trackEvent('1912_call')}
+        className="fixed bottom-16 right-4 z-40 sm:hidden inline-flex items-center gap-1.5 rounded-full bg-error-600 hover:bg-error-500 px-3.5 py-2.5 text-xs font-mono font-semibold text-white shadow-lg border border-error-400/40"
+        aria-label="Call DHBVN 1912 helpline"
+      >
+        <Phone className="w-3.5 h-3.5" />
+        Call 1912
+      </a>
     </main>
   );
 }

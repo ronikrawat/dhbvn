@@ -27,11 +27,15 @@ type RemoteState<T> =
   | { status: 'ready'; data: T; updatedAt: number; refreshing: boolean }
   | { status: 'error'; error: string; data?: T; updatedAt?: number };
 
-interface Options {
+interface Options<T = unknown> {
   /** Re-fetch on this interval while the tab is visible (and on return to the tab when overdue). */
   refreshMs?: number;
   /** Keep showing the previous URL's data while the next URL loads (pagination, sorting). */
   keepPrevious?: boolean;
+  /** Optional SSR-fetched initial payload for instant first paint without spinner. */
+  initialData?: T;
+  /** Key corresponding to `initialData` (defaults to `url` on mount). */
+  initialKey?: string;
 }
 
 interface Internal<T> {
@@ -87,12 +91,28 @@ async function fetchJson<T>(url: string, signal: AbortSignal): Promise<T> {
 const INITIAL: Internal<never> = { key: null, dataKey: null, inFlight: false };
 
 /** Fetch JSON from `url` as an explicit state machine. Returns `[state, retry]`. */
-export function useRemoteData<T>(url: string, { refreshMs, keepPrevious = false }: Options = {}) {
-  const [internal, dispatch] = useReducer(reducer<T>, INITIAL as Internal<T>);
+export function useRemoteData<T>(url: string, { refreshMs, keepPrevious = false, initialData, initialKey }: Options<T> = {}) {
+  const [internal, dispatch] = useReducer(
+    reducer<T>,
+    initialData !== undefined
+      ? ({
+          key: initialKey ?? url,
+          dataKey: initialKey ?? url,
+          data: initialData,
+          updatedAt: Date.now(),
+          inFlight: false,
+        } as Internal<T>)
+      : (INITIAL as Internal<T>),
+  );
   const [attempt, setAttempt] = useState(0);
-  const lastStartRef = useRef(0);
+  const lastStartRef = useRef(initialData !== undefined ? Date.now() : 0);
+  const usedInitialRef = useRef(false);
 
   useEffect(() => {
+    if (initialData !== undefined && !usedInitialRef.current && attempt === 0 && (initialKey ?? url) === url) {
+      usedInitialRef.current = true;
+      return;
+    }
     const controller = new AbortController();
     lastStartRef.current = Date.now();
     dispatch({ type: 'start', key: url });
@@ -106,7 +126,7 @@ export function useRemoteData<T>(url: string, { refreshMs, keepPrevious = false 
       },
     );
     return () => controller.abort();
-  }, [url, attempt]);
+  }, [url, attempt, initialData, initialKey]);
 
   // Polling: only while visible, so background tabs cost nothing. Restarts on URL change.
   useEffect(() => {

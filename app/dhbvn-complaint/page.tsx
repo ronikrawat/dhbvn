@@ -60,10 +60,45 @@ export default function DhbvnComplaintPage() {
     ],
   };
 
+  const howToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${CANONICAL}#howto`,
+    name: 'How to Register a DHBVN Power Cut Complaint (1912)',
+    totalTime: 'PT3M',
+    step: [
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: 'Check Live Feeder Status',
+        text: 'Check your district and sector on dhbvn.powercutstatus.in to verify if a 11kV/33kV feeder outage is already logged by DHBVN.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: 'Locate Your 10-Digit Account Number',
+        text: 'Find your 10-digit DHBVN Consumer Account ID on your electricity bill.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: 'Call 1912 or SMS 9212340005',
+        text: 'Dial toll-free 1912 or 1800-180-4334 (or SMS your 10-digit account ID to 9212340005) and save the complaint docket number.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 4,
+        name: 'Escalate to SDO / CGRF if Unresolved',
+        text: 'If power is not restored within HERC timelines, escalate with your docket number to your local SDO, XEN, or DHBVN CGRF.',
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-6">
