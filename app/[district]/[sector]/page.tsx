@@ -129,7 +129,7 @@ export default async function SectorRoute({ params }: RouteParams) {
             <span>{sector.districtName.toUpperCase()} · DHBVN LOCAL FEEDER TRACKER</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-foreground">
-            {sector.name}, {sector.districtName} Power Cut Status Today
+            {`${sector.name}, ${sector.districtName} Power Cut Status Today`}
           </h1>
           <p className="text-sm text-neutral-400 mt-2 max-w-3xl leading-relaxed">
             Covers <strong className="text-neutral-200">{sector.landmarks}</strong>. {sector.gridNote}
@@ -249,6 +249,29 @@ export default async function SectorRoute({ params }: RouteParams) {
                 </Link>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Sector Outage Context (AEO + Depth) */}
+        <section className="rounded-sm board-panel p-5 mb-10">
+          <h2 className="text-lg font-display font-semibold text-foreground mb-2">
+            Power Supply &amp; Outage Patterns in {sector.name}, {sector.districtName}
+          </h2>
+          <div className="space-y-2.5 text-xs text-neutral-300 leading-relaxed">
+            <p>
+              Electricity supply in <strong>{sector.name}</strong> ({sector.landmarks}) is distributed by Dakshin Haryana Bijli Vitran Nigam (DHBVN)
+              {divisions.length > 0 ? ` under the ${divisions.join(', ')} division` : ''}. Planned shutdowns are typically scheduled for preventive tree trimming, conductor stringing, and transformer oil filtration with advance restoration windows.
+            </p>
+            <p>
+              Unscheduled tripping in {sector.name} commonly occurs during summer evening AC peak demand or monsoon windstorms when 11kV jumpers, insulators, or underground cable joints trip substation breakers. You can review past breakdowns on the{' '}
+              <Link href={historyRoute} className="text-primary-400 underline">
+                {sector.districtName} Outage History archive
+              </Link>{' '}
+              or check the{' '}
+              <Link href={districtRoute} className="text-primary-400 underline">
+                full {sector.districtName} live feeder board
+              </Link>.
+            </p>
           </div>
         </section>
 

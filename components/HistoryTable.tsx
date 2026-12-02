@@ -131,7 +131,7 @@ export default function HistoryTable({ districtId, districtName }: Props) {
           <div>
             <p className="eyebrow text-primary-500 mb-2">Archive · {districtName}</p>
             <h1 className="text-3xl font-display font-bold text-foreground tracking-tight leading-none">
-              Outage History
+              {districtName} Power Outage History
             </h1>
             <p className="text-sm text-neutral-500 mt-2.5">
               <span className="font-mono tabular text-neutral-300">{total === undefined ? '—' : total.toLocaleString()}</span> records collected
