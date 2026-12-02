@@ -5,6 +5,7 @@ import { SITE_URL } from '@/lib/dhbvn-config';
 import { DISTRICTS } from '@/lib/district';
 import { slugFor } from '@/lib/district-slug';
 import { SeoFooter } from '@/components/SeoFooter';
+import { SiteFooter } from '@/components/SiteFooter';
 
 export const metadata: Metadata = {
   title: 'DHBVN Outage History — South Haryana Feeder Archive',
@@ -94,6 +95,7 @@ export default function HistoryHome() {
       </section>
 
       <SeoFooter />
+      <SiteFooter />
     </main>
   );
 }

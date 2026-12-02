@@ -7,6 +7,7 @@ import { routeForDistrictId } from '@/lib/district-slug';
 import { WAVE1_SECTORS, getSector, getSectorsForDistrict } from '@/lib/sectors';
 import { getRealFeedersForSector } from '@/lib/sector-feeders';
 import { SectorLiveStatus } from '@/components/SectorLiveStatus';
+import { SiteFooter } from '@/components/SiteFooter';
 
 export const dynamicParams = false;
 export const revalidate = 300;
@@ -295,6 +296,7 @@ export default async function SectorRoute({ params }: RouteParams) {
             </div>
           </section>
         )}
+        <SiteFooter />
       </div>
     </main>
   );

@@ -6,6 +6,7 @@ import { DISTRICTS } from '@/lib/district';
 import { routeForDistrictId } from '@/lib/district-slug';
 import { WAVE1_SECTORS } from '@/lib/sectors';
 import { SeoFooter } from '@/components/SeoFooter';
+import { SiteFooter } from '@/components/SiteFooter';
 
 export const revalidate = 300;
 
@@ -134,6 +135,7 @@ export default function Home() {
       </section>
 
       <SeoFooter />
+      <SiteFooter />
     </main>
   );
 }

@@ -4,6 +4,7 @@ import { Phone, MessageSquare, ShieldAlert, ArrowLeft, Zap, CheckCircle2, FileTe
 import { SITE_URL } from '@/lib/dhbvn-config';
 import { DISTRICTS } from '@/lib/district';
 import { routeForDistrictId } from '@/lib/district-slug';
+import { SiteFooter } from '@/components/SiteFooter';
 
 const CANONICAL = `${SITE_URL}/dhbvn-complaint`;
 
@@ -257,6 +258,7 @@ export default function DhbvnComplaintPage() {
             </div>
           ))}
         </section>
+        <SiteFooter />
       </div>
     </main>
   );
