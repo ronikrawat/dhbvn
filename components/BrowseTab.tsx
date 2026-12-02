@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight, Search, X, Share2 } from 'lucide-react';
 import { DHBVNData } from '@/lib/dhbvn-api';
 import { DISTRICTS, getDistrictName } from '@/lib/district';
 import { routeForDistrictId } from '@/lib/district-slug';
+import { SITE_URL } from '@/lib/dhbvn-config';
 import { format } from 'date-fns';
 import { normalizeFeederName, stripFeederSuffix, getUrgencyLevel, getUrgencyColor, parseOutageDate, UrgencyLevel, matchesSearch } from '@/lib/utils';
 import { PulseDot } from '@/components/ui/PulseDot';
@@ -92,7 +93,7 @@ function getWhatsAppShareUrl(
   districtName: string
 ): string {
   const route = routeForDistrictId(districtId);
-  const fullUrl = `https://dhbvn.powercutstatus.in${route}`;
+  const fullUrl = `${SITE_URL}${route}`;
   const areaText = areas && areas.length > 0 ? areas.join(', ') : 'Reported areas';
   const restoreText = restorationTime && restorationTime.trim() ? restorationTime : 'Pending inspection';
   const text = `⚡ DHBVN Outage Alert\n📍 Feeder: ${feeder} (${districtName})\n🏙️ Areas: ${areaText}\n⏰ Started: ${startTime}\n⏳ Est. Restoration: ${restoreText}\n🔗 Check live updates: ${fullUrl}`;

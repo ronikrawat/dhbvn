@@ -8,7 +8,7 @@ function getSiteUrl(): string {
   if (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL) {
     return `https://${process.env.VERCEL_URL}`.replace(/\/+$/, '');
   }
-  return 'https://dhbvn.powercutstatus.in';
+  return 'https://www.dhbvnpowercut.in';
 }
 
 export const SITE_URL = getSiteUrl();

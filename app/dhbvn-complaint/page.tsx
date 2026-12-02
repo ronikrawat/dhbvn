@@ -72,7 +72,7 @@ export default function DhbvnComplaintPage() {
         '@type': 'HowToStep',
         position: 1,
         name: 'Check Live Feeder Status',
-        text: 'Check your district and sector on dhbvn.powercutstatus.in to verify if a 11kV/33kV feeder outage is already logged by DHBVN.',
+        text: 'Check your district and sector on www.dhbvnpowercut.in to verify if a 11kV/33kV feeder outage is already logged by DHBVN.',
       },
       {
         '@type': 'HowToStep',

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { X, MessageCircle } from 'lucide-react';
+import { SITE_URL } from '@/lib/dhbvn-config';
 
 const STORAGE_KEY = 'rwa_share_prompt_last_seen';
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -62,7 +63,7 @@ export function RwaShareBanner(): React.ReactElement | null {
   };
 
   const handleShare = () => {
-    const url = typeof window !== 'undefined' ? window.location.href : 'https://dhbvn.powercutstatus.in/';
+    const url = typeof window !== 'undefined' ? window.location.href : `${SITE_URL}/`;
     const shareText = `Check live DHBVN power cut and expected restoration times in our area here: ${url}`;
     const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 

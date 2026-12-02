@@ -5,6 +5,7 @@ import { AlertCircle, CheckCircle2, Phone, Share2, RefreshCw } from 'lucide-reac
 import { DHBVNData } from '@/lib/dhbvn-api';
 import { useRemoteData } from '@/lib/use-remote-data';
 import { OutageAlertButton } from '@/components/OutageAlertButton';
+import { SITE_URL } from '@/lib/dhbvn-config';
 
 interface SectorLiveStatusProps {
   districtId: number;
@@ -36,7 +37,7 @@ export function SectorLiveStatus({
     });
   }, [rows, matchTokens]);
 
-  const pageUrl = `https://dhbvn.powercutstatus.in/${districtSlug}/${sectorSlug}`;
+  const pageUrl = `${SITE_URL}/${districtSlug}/${sectorSlug}`;
 
   return (
     <div className="rounded-sm board-panel p-5 mb-8">
