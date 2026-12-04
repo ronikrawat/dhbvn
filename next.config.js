@@ -8,6 +8,12 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'dhbvn.powercutstatus.in' }],
+        destination: 'https://www.dhbvnpowercut.in/:path*',
+        permanent: true,
+      },
+      {
         source: '/rohtak',
         destination: '/',
         permanent: true,
