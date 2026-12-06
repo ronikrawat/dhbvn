@@ -12,34 +12,130 @@ interface SeoFooterProps {
 export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
   const faqs = [
     {
+      question: 'How can I check if there is a DHBVN power cut in my area right now?',
+      answer:
+        'Visit the DHBVN Power Cut Status Tracker (https://www.dhbvnpowercut.in/) and select your district, then search for your sector, colony, village, or feeder. Where available, you can see affected areas or feeder name, power cut start time, reason for the outage, expected restoration time (ERT), and last updated time. If your area is not listed, it may be a local transformer, pole, cable, or individual connection fault — contact DHBVN on 1912. Note: This tracker is an independent information service and is not the official DHBVN website.',
+      render: () => (
+        <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
+          <p>
+            Visit the{' '}
+            <Link href="/" className="text-primary-400 hover:text-primary-300 underline">
+              DHBVN Power Cut Status Tracker
+            </Link>{' '}
+            and select your district. You can then search for your sector, colony, village or feeder to check the available outage information.
+          </p>
+          <p>Where information is available, you can see:</p>
+          <ul className="list-disc pl-4 space-y-0.5 text-neutral-300">
+            <li>Affected areas or feeder name</li>
+            <li>Power cut start time</li>
+            <li>Reason for the outage, if reported</li>
+            <li>Expected restoration time (ERT), if available</li>
+            <li>Last updated time</li>
+          </ul>
+          <p>
+            If your area is not listed, it does not necessarily mean there is no power cut. The problem may be limited to a local transformer, electricity pole, cable or individual connection. For confirmation or to report a power supply problem, contact DHBVN on <strong className="text-neutral-200">1912</strong>.
+          </p>
+          <p className="text-neutral-500 italic">
+            Note: This tracker is an independent information service and is not the official DHBVN website.
+          </p>
+        </div>
+      ),
+    },
+    {
+      question: 'Why does the expected restoration time (ERT) show "Not specified"?',
+      answer:
+        '"Not specified" means that a restoration time is not available in the outage information currently displayed by the tracker. It does not mean that the power supply has been restored or that electricity will return shortly. This can happen during an unexpected feeder trip, an equipment fault, or an unscheduled breakdown when a restoration estimate has not yet been provided. Check the latest update time and remarks, or contact DHBVN on 1912 for an update.',
+      render: () => (
+        <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
+          <p>
+            &ldquo;Not specified&rdquo; means that a restoration time is not available in the outage information currently displayed by the tracker. It does not mean that the power supply has been restored or that electricity will return shortly.
+          </p>
+          <p>
+            This can happen during an unexpected feeder trip, an equipment fault or an unscheduled breakdown, when a restoration estimate has not yet been provided.
+          </p>
+          <p>
+            Check the latest update time and any remarks shown for the outage. If your area remains without electricity, contact DHBVN on <strong className="text-neutral-200">1912</strong> for an update.
+          </p>
+        </div>
+      ),
+    },
+    {
+      question: 'How long can a scheduled DHBVN power cut last?',
+      answer:
+        "As per DHBVN's published guidelines (Sales Circular SC No. D-04-2021), a scheduled power outage should normally not exceed 8 hours in a day, and electricity should preferably be restored by 6:00 PM. DHBVN may also inform consumers by SMS at least 24 hours in advance. For example, if a scheduled shutdown starts at 10:00 AM, supply would normally be expected to return by 6:00 PM. Unexpected faults and equipment breakdowns may require a different restoration time. If supply is not restored as expected, contact DHBVN on 1912 and keep your complaint reference number.",
+      render: () => (
+        <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
+          <p>
+            As per DHBVN&apos;s published guidelines, a scheduled power outage should normally not exceed <strong className="text-neutral-200">8 hours in a day</strong>, and electricity should preferably be restored by <strong className="text-neutral-200">6:00 PM</strong>.
+          </p>
+          <p>
+            The scheduled interruption period should be mentioned in a public notice for the affected area. DHBVN may also inform consumers by SMS at least 24 hours in advance. For example, if a scheduled shutdown starts at 10:00 AM, supply would normally be expected to return by 6:00 PM.
+          </p>
+          <p>
+            These guidelines relate to scheduled outages. Unexpected faults and equipment breakdowns may require a different restoration time. If the power supply is not restored as expected, contact DHBVN on <strong className="text-neutral-200">1912</strong> and keep your complaint reference number.
+          </p>
+          <p>
+            Official reference:{' '}
+            <a
+              href="https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2021/SC_No._D-04-2021.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-400 hover:text-primary-300 underline"
+            >
+              DHBVN Scheduled Outage Guidelines (PDF)
+            </a>
+          </p>
+        </div>
+      ),
+    },
+    {
+      question: 'Which districts in Haryana are covered by DHBVN and UHBVN?',
+      answer:
+        'Haryana has two electricity distribution companies: Dakshin Haryana Bijli Vitran Nigam (DHBVN) and Uttar Haryana Bijli Vitran Nigam (UHBVN). DHBVN covers 12 districts: Faridabad, Gurugram, Nuh, Palwal, Rewari, Mahendragarh, Bhiwani, Charkhi Dadri, Hisar, Fatehabad, Sirsa, and Jind. UHBVN covers 10 districts: Panchkula, Ambala, Yamunanagar, Kurukshetra, Kaithal, Karnal, Panipat, Sonipat, Rohtak, and Jhajjar. Check the name printed on your electricity bill or visit dhbvn.org.in / uhbvn.org.in.',
+      render: () => (
+        <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
+          <p>
+            Haryana has two electricity distribution companies: Dakshin Haryana Bijli Vitran Nigam (DHBVN) and Uttar Haryana Bijli Vitran Nigam (UHBVN).
+          </p>
+          <p>
+            <strong className="text-neutral-200">DHBVN covers 12 districts:</strong> Faridabad, Gurugram, Nuh, Palwal, Rewari, Mahendragarh, Bhiwani, Charkhi Dadri, Hisar, Fatehabad, Sirsa, and Jind.
+          </p>
+          <p>
+            <strong className="text-neutral-200">UHBVN covers 10 districts:</strong> Panchkula, Ambala, Yamunanagar, Kurukshetra, Kaithal, Karnal, Panipat, Sonipat, Rohtak, and Jhajjar.
+          </p>
+          <p>
+            If you are unsure which electricity company supplies your area, check the name printed on your electricity bill. Official websites:{' '}
+            <a
+              href="https://www.dhbvn.org.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-400 hover:text-primary-300 underline"
+            >
+              DHBVN
+            </a>{' '}
+            and{' '}
+            <a
+              href="https://www.uhbvn.org.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-400 hover:text-primary-300 underline"
+            >
+              UHBVN
+            </a>
+            .
+          </p>
+        </div>
+      ),
+    },
+    {
       question: 'How often is the DHBVN power cut status updated?',
       answer:
         'The tracker queries the official DHBVN operational outage feed every 5 minutes in real time. It displays active feeder outages, start times, reasons, and expected restoration windows.',
     },
     {
-      question: 'How do I find out when electricity will be restored in my area?',
-      answer:
-        'Select your district from the dropdown or navigation, and use the search bar to enter your colony, sector, or substation feeder name. The expected restoration time is shown alongside each active outage.',
-    },
-    {
       question: 'What is the DHBVN toll-free electricity complaint number?',
       answer:
-        'You can register an electricity complaint with DHBVN by calling their 24x7 toll-free helpline at 1912 or 1800-180-4334. You can also send an SMS or register via the official DHBVN portal.',
-    },
-    {
-      question: 'Why does Expected Restoration Time show "Not specified"?',
-      answer:
-        'In electricity distribution companies (DISCOMs) like DHBVN, outages fall into two categories: 1) Planned Maintenance / Shutdowns: DHBVN announces these in advance (e.g. transformer upgrades or line maintenance from 10:00 AM to 2:00 PM), and operators enter a specific restoration time. 2) Unscheduled Tripping / Breakdowns (most common): When a feeder trips due to a cable fault, storm, overload, or equipment breakdown, the substation breaker trips and DHBVN logs the Start Time automatically. Because linemen must first patrol the physical line to locate and repair the fault, DHBVN operators do not enter an estimated restoration time and leave it blank until power is restored.',
-    },
-    {
-      question: 'What is the difference between scheduled maintenance and breakdown?',
-      answer:
-        'Scheduled outages are planned shutdowns announced in advance for tree trimming, transformer upgrades, or grid maintenance. Unscheduled breakdowns occur due to unexpected cable faults, tripping, weather damage, or equipment failure.',
-    },
-    {
-      question: 'Which districts in Haryana are covered by DHBVN?',
-      answer:
-        'DHBVN (Dakshin Haryana Bijli Vitran Nigam) manages electricity distribution across southern and western Haryana districts, including Faridabad, Gurugram, Hisar, Bhiwani, Sirsa, Jind, Fatehabad, Rewari, Palwal, Nuh, Mahendargarh (Narnaul), and Charkhi Dadri.',
+        'You can register an electricity complaint with DHBVN by calling their 24x7 toll-free helpline at 1912 or 1800-180-4334. You can also send an SMS with your 10-digit account number to 9212340005 or register via the official DHBVN portal.',
     },
   ];
 
@@ -189,9 +285,13 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
               <h3 className="text-sm font-semibold text-foreground mb-2">
                 {faq.question}
               </h3>
-              <p className="text-xs text-neutral-400 leading-relaxed">
-                {faq.answer}
-              </p>
+              {faq.render ? (
+                faq.render()
+              ) : (
+                <p className="text-xs text-neutral-400 leading-relaxed">
+                  {faq.answer}
+                </p>
+              )}
             </div>
           ))}
         </div>
