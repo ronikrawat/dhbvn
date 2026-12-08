@@ -30,6 +30,16 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const priorityOrder = new Map<number, number>([
+    [8, 0],  // Gurugram
+    [10, 1], // Faridabad
+  ]);
+  const orderedDistricts = [...DISTRICTS].sort((a, b) => {
+    const pa = priorityOrder.get(a.id) ?? 99;
+    const pb = priorityOrder.get(b.id) ?? 99;
+    return pa - pb;
+  });
+
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -89,7 +99,7 @@ export default function Home() {
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {DISTRICTS.map((d) => {
+          {orderedDistricts.map((d) => {
             const href = routeForDistrictId(d.id);
             return (
               <Link
