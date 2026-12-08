@@ -478,4 +478,133 @@
   .stagger-6 { animation-delay: 360ms; }
   .stagger-7 { animation-delay: 420ms; }
   .stagger-8 { animation-delay: 480ms; }
+
+  .font-handwritten {
+    font-family: var(--font-handwritten), 'Caveat', cursive, sans-serif;
+  }
+}
+
+/* ════════ AMBIENT SKETCH ILLUSTRATIONS (GPU-lightweight, zero-CLS) ════════ */
+@keyframes sketch-draw {
+  0% {
+    stroke-dashoffset: var(--dash-len, 320);
+    opacity: 0.15;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes sketch-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, -3px, 0); }
+}
+
+@keyframes sketch-drift-reverse {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-14px, 3px, 0); }
+}
+
+@keyframes sketch-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes sketch-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.88); }
+  50% { opacity: 0.9; transform: scale(1.1); }
+}
+
+@keyframes sketch-pulse-rays {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.85; transform: scale(1.05); }
+}
+
+@keyframes sketch-sun-rise {
+  0% { transform: translate3d(0, 14px, 0); opacity: 0.35; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes sketch-sun-set {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.9; }
+  50% { transform: translate3d(0, 8px, 0); opacity: 0.65; }
+}
+
+@keyframes sketch-bird-fly {
+  0% { transform: translate3d(-18px, 6px, 0); opacity: 0; }
+  20% { opacity: 0.75; }
+  80% { opacity: 0.75; }
+  100% { transform: translate3d(38px, -10px, 0); opacity: 0; }
+}
+
+@keyframes sketch-shooting-star {
+  0%, 78% { transform: translate3d(0, 0, 0); opacity: 0; }
+  82% { opacity: 0.85; }
+  92% { transform: translate3d(-55px, 28px, 0); opacity: 0; }
+  100% { transform: translate3d(-55px, 28px, 0); opacity: 0; }
+}
+
+@keyframes sketch-snow-fall {
+  0% { transform: translate3d(0, -18px, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.7; }
+  100% { transform: translate3d(var(--snow-drift, 14px), 170px, 0) rotate(180deg); opacity: 0; }
+}
+
+@keyframes sketch-rain-fall {
+  0% { transform: translate3d(0, -24px, 0); opacity: 0; }
+  15% { opacity: 0.75; }
+  85% { opacity: 0.6; }
+  100% { transform: translate3d(-14px, 165px, 0); opacity: 0; }
+}
+
+@keyframes sketch-leaf-fall {
+  0% { transform: translate3d(0, -12px, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  50% { transform: translate3d(var(--leaf-sway, 16px), 65px, 0) rotate(120deg); opacity: 0.75; }
+  100% { transform: translate3d(-8px, 145px, 0) rotate(260deg); opacity: 0; }
+}
+
+@keyframes sketch-ripple {
+  0% { transform: scale(0.5); opacity: 0.75; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+@keyframes sketch-heatwave {
+  0%, 100% { transform: translate3d(0, 0, 0) scaleX(1); opacity: 0.35; }
+  50% { transform: translate3d(4px, -4px, 0) scaleX(1.04); opacity: 0.65; }
+}
+
+@keyframes sketch-lightning {
+  0%, 92%, 96%, 100% { opacity: 0; }
+  93% { opacity: 0.55; }
+  94.5% { opacity: 0.1; }
+  95% { opacity: 0.4; }
+}
+
+.sketch-draw {
+  stroke-dasharray: var(--dash-len, 320);
+  stroke-dashoffset: 0;
+  animation: sketch-draw 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sketch-drift { animation: sketch-drift 16s ease-in-out infinite; }
+.sketch-drift-reverse { animation: sketch-drift-reverse 18s ease-in-out infinite; }
+.sketch-sway { animation: sketch-sway 7s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.sketch-twinkle { animation: sketch-twinkle 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sketch-pulse-rays { animation: sketch-pulse-rays 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sketch-sun-rise { animation: sketch-sun-rise 2.4s ease-out both; }
+.sketch-sun-set { animation: sketch-sun-set 10s ease-in-out infinite; }
+.sketch-bird-fly { animation: sketch-bird-fly 14s ease-in-out infinite; }
+.sketch-shooting-star { animation: sketch-shooting-star 18s ease-out infinite; }
+.sketch-snow-fall { animation: sketch-snow-fall var(--fall-dur, 9s) linear infinite; }
+.sketch-rain-fall { animation: sketch-rain-fall var(--fall-dur, 2.2s) linear infinite; }
+.sketch-leaf-fall { animation: sketch-leaf-fall var(--fall-dur, 8s) ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sketch-ripple { animation: sketch-ripple 3.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.sketch-heatwave { animation: sketch-heatwave 5.5s ease-in-out infinite; }
+.sketch-lightning { animation: sketch-lightning 16s linear infinite; }
+
+[data-ambient-paused='true'] * {
+  animation-play-state: paused !important;
 }

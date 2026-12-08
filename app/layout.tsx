@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed, IBM_Plex_Mono } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed, IBM_Plex_Mono, Caveat } from 'next/font/google'
 import { CustomAnalytics } from './custom-analytics'
 import { WebMCPProvider } from '@/components/WebMCPProvider'
 import { RwaShareBanner } from '@/components/RwaShareBanner'
+import { AnimatedSketchBackground } from '@/components/ambient/AnimatedSketchBackground'
 import { SITE_URL } from '@/lib/dhbvn-config'
 import './globals.css'
 
@@ -27,6 +28,13 @@ const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-plex-mono',
+  display: 'swap',
+})
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: ['400', '600'],
+  variable: '--font-handwritten',
   display: 'swap',
 })
 
@@ -124,18 +132,19 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`dark ${plexSans.variable} ${plexCond.variable} ${plexMono.variable}`}
+      className={`dark ${plexSans.variable} ${plexCond.variable} ${plexMono.variable} ${caveat.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark" />
       </head>
       <body className="relative z-10">
+        <AnimatedSketchBackground />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
         />
 
-        {children}
+        <div className="relative z-10">{children}</div>
 
         <RwaShareBanner />
         <WebMCPProvider />
