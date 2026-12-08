@@ -605,6 +605,31 @@
 .sketch-heatwave { animation: sketch-heatwave 5.5s ease-in-out infinite; }
 .sketch-lightning { animation: sketch-lightning 16s linear infinite; }
 
+@keyframes sketch-snow-screen {
+  0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.65; }
+  88% { opacity: 0.55; }
+  100% { transform: translate3d(var(--snow-drift, 24px), 106vh, 0) rotate(220deg); opacity: 0; }
+}
+
+@keyframes sketch-rain-screen {
+  0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+  10% { opacity: 0.55; }
+  90% { opacity: 0.45; }
+  100% { transform: translate3d(-40px, 108vh, 0); opacity: 0; }
+}
+
+@keyframes sketch-leaf-screen {
+  0% { transform: translate3d(0, -8vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.6; }
+  55% { transform: translate3d(var(--leaf-sway, 32px), 52vh, 0) rotate(160deg); opacity: 0.5; }
+  100% { transform: translate3d(-16px, 106vh, 0) rotate(320deg); opacity: 0; }
+}
+
+.sketch-snow-screen { animation: sketch-snow-screen var(--fall-dur, 14s) linear infinite; }
+.sketch-rain-screen { animation: sketch-rain-screen var(--fall-dur, 2.8s) linear infinite; }
+.sketch-leaf-screen { animation: sketch-leaf-screen var(--fall-dur, 13s) ease-in-out infinite; }
+
 [data-ambient-paused='true'] * {
   animation-play-state: paused !important;
 }
