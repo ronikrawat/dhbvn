@@ -11,21 +11,21 @@ import { SiteFooter } from '@/components/SiteFooter';
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'DHBVN Power Cut Status Today — Live Haryana Outage Tracker',
+  title: 'DHBVN Power Cut Today — Live Haryana Schedule & Light Status',
   description:
-    'Check live DHBVN power cuts across all 12 South Haryana districts: Gurugram, Faridabad, Hisar, Rewari, Bhiwani & more. Updated every 5 min.',
+    'Check live electricity cuts, DHBVN power cut schedule & when light will come back in Gurgaon (Gurugram), Faridabad, Ballabgarh & Haryana today.',
   alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
     type: 'website',
     url: `${SITE_URL}/`,
-    title: 'DHBVN Power Cut Status Today — Live Haryana Outage Tracker',
+    title: 'DHBVN Power Cut Today — Live Haryana Schedule & Light Status',
     description:
-      'Live DHBVN electricity outage & 11kV feeder status across all 12 South Haryana districts.',
+      'Live DHBVN electricity cut & power cut schedule across all 12 South Haryana districts including Gurgaon, Faridabad, Ballabgarh & Hisar.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DHBVN Power Cut Status Today — Live Haryana Outage Tracker',
-    description: 'Real-time DHBVN power outage tracker for South Haryana districts.',
+    title: 'DHBVN Power Cut Today — Live Haryana Schedule & Light Status',
+    description: 'Check live Haryana power cuts, DHBVN schedule & restoration times.',
   },
 };
 
@@ -83,11 +83,24 @@ export default function Home() {
         </div>
 
         <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-foreground">
-          DHBVN Power Cut Status Today — Live Haryana Outage Tracker
+          DHBVN Haryana Power Cut Today — Live Light &amp; Schedule Status
         </h1>
         <p className="mt-3 text-sm text-neutral-300 max-w-3xl leading-relaxed">
-          Select your South Haryana district below to check live DHBVN 11kV and 33kV feeder outages, affected sectors and colonies, start times, and expected restoration windows — polled from official DHBVN operational feeds every 5 minutes.
+          Check live electricity cuts and today&apos;s DHBVN power cut schedule across all 12 South Haryana districts — including Gurgaon (Gurugram), Faridabad, Ballabgarh, and Hisar. Search your sector, colony, or feeder to see why there is a power cut and when electricity will come back in your area today.
         </p>
+
+        {/* 3-step quick guide */}
+        <ol className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs text-neutral-400">
+          <li className="rounded-sm border border-neutral-800/80 bg-neutral-900/40 px-3 py-2">
+            <strong className="text-neutral-200 font-mono">1. Select district:</strong> Open Gurgaon (Gurugram), Faridabad, Ballabgarh, or your Haryana district board.
+          </li>
+          <li className="rounded-sm border border-neutral-800/80 bg-neutral-900/40 px-3 py-2">
+            <strong className="text-neutral-200 font-mono">2. Search your area:</strong> Enter your sector, colony, or village to see live faults or scheduled cuts.
+          </li>
+          <li className="rounded-sm border border-neutral-800/80 bg-neutral-900/40 px-3 py-2">
+            <strong className="text-neutral-200 font-mono">3. Check restoration:</strong> See <em>aaj light kitne baje tak aayegi</em> in your location, or dial 1912.
+          </li>
+        </ol>
       </header>
 
       {/* 12 DHBVN District Cards */}
@@ -95,7 +108,7 @@ export default function Home() {
         <div className="flex items-center gap-2 mb-4">
           <MapPin className="w-4 h-4 text-primary-400" />
           <h2 className="text-sm font-mono uppercase tracking-wider text-neutral-400">
-            Select Your DHBVN District (12 Districts)
+            Check Electricity Cut &amp; Power Cut Schedule by Haryana District
           </h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -127,7 +140,7 @@ export default function Home() {
         <div className="flex items-center gap-2 mb-4">
           <Zap className="w-4 h-4 text-primary-400" />
           <h2 className="text-sm font-mono uppercase tracking-wider text-neutral-400">
-            Popular Sectors &amp; Colonies (Direct Live Feeds)
+            Popular Sectors &amp; Colonies — Live Light Cut Status
           </h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">

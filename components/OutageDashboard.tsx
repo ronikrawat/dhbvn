@@ -202,11 +202,13 @@ export default function OutageDashboard({ initialDistrictId = '10', initialData 
             <MapPin className="w-6 h-6 lg:w-7 lg:h-7 text-neutral-600 mb-1.5 lg:mb-2 shrink-0" />
             <h1 className="text-4xl lg:text-5xl font-display font-bold tracking-tight leading-none flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <DistrictSelect value={selectedDistrict} onChange={handleDistrictChange} />
-              <span className="text-lg lg:text-2xl font-medium text-neutral-400">Power Cut Status Today</span>
+              <span className="text-lg lg:text-2xl font-medium text-neutral-400">
+                {selectedDistrict === '8' ? '(Gurgaon) ' : ''}Power Cut &amp; Light Status Today
+              </span>
             </h1>
           </div>
           <p className="text-neutral-500 text-sm mt-3 max-w-2xl">
-            Power outage status board · feeders, affected areas &amp; restoration windows · refreshed every 5&nbsp;minutes
+            Live electricity cut &amp; light restoration board for {currentDistrictName} · search your sector or feeder to check when power will come back in your area · refreshed every 5&nbsp;minutes
             {updatedAt !== undefined && (
               <span className="text-neutral-600"> · updated {format(updatedAt, 'HH:mm')}</span>
             )}

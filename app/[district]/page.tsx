@@ -26,8 +26,20 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
     return {};
   }
   const canonical = `${SITE_URL}/${slugFor(district.name)}`;
-  const title = `${district.name} Power Cut Today — Live DHBVN Feeder Status`;
-  const description = `Live DHBVN electricity outage status in ${district.name} today. Check affected sectors, 11kV feeders & restoration times. Call 1912 helpline.`;
+  const isGurugram = district.id === 8;
+  const isFaridabad = district.id === 10;
+
+  const title = isGurugram
+    ? 'Gurugram (Gurgaon) Power Cut Today — Live DHBVN Status'
+    : isFaridabad
+      ? 'Faridabad Power Cut Today Live — DHBVN Electricity Status'
+      : `${district.name} Power Cut Today Live — DHBVN Light & Schedule`;
+
+  const description = isGurugram
+    ? 'Check live power cut in Gurgaon (Gurugram) today, why electricity is out & when light will come back in your sector or DLF feeder. Call 1912.'
+    : isFaridabad
+      ? 'Check Faridabad & Ballabgarh power cut today live. See active DHBVN electricity cuts, schedule & when light will come back in your sector.'
+      : `Check live electricity cut in ${district.name} today, DHBVN power cut schedule & when light will come back in your area. Call 1912 helpline.`;
 
   return {
     title: title.slice(0, 60),

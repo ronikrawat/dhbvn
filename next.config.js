@@ -18,6 +18,16 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/gurgaon',
+        destination: '/gurugram',
+        permanent: true,
+      },
+      {
+        source: '/gurgaon/history',
+        destination: '/gurugram/history',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

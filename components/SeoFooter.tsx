@@ -137,6 +137,16 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
       answer:
         'You can register an electricity complaint with DHBVN by calling their 24x7 toll-free helpline at 1912 or 1800-180-4334. You can also send an SMS with your 10-digit account number to 9212340005 or register via the official DHBVN portal.',
     },
+    {
+      question: 'Haryana me light kab aayegi today? (When will electricity come back in my area?)',
+      answer:
+        "Select your district (such as Gurgaon/Gurugram, Faridabad, Ballabgarh, or Hisar) and search your sector, colony, or feeder name to check the Expected Restoration Time (ERT) for today's electricity cut. For planned DHBVN power cut schedules, the exact end time is listed; for unscheduled faults, DHBVN updates the restoration time once linemen inspect the line.",
+    },
+    {
+      question: 'Why is there a power cut in Gurgaon (Gurugram) or Faridabad today?',
+      answer:
+        'Most electricity issues in Gurgaon (Gurugram), Faridabad, and Ballabgarh happen for two reasons: scheduled DHBVN maintenance (transformer or line work) or unscheduled tripping caused by peak summer load, cable faults, or weather. Any reported reason appears directly next to your feeder on the live board.',
+    },
   ];
 
   const faqSchema = {
@@ -273,7 +283,7 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
         <div className="flex items-center gap-2 mb-6">
           <HelpCircle className="w-4 h-4 text-primary-400" />
           <h2 className="text-base font-semibold text-foreground">
-            Frequently Asked Questions — DHBVN Power Cuts
+            Frequently Asked Questions — Haryana Power Cut &amp; Light Kab Aayegi
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
