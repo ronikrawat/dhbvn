@@ -3,7 +3,7 @@ import { DISTRICTS } from '@/lib/district';
 import { routeForDistrictId, slugFor } from '@/lib/district-slug';
 import { WAVE1_SECTORS, getSectorsForDistrict } from '@/lib/sectors';
 import { SITE_URL } from '@/lib/dhbvn-config';
-import { Phone, ExternalLink, HelpCircle, MapPin, Zap, ShieldAlert, Code2 } from 'lucide-react';
+import { Phone, ExternalLink, HelpCircle, MapPin, Zap, ShieldAlert, Code2, History } from 'lucide-react';
 
 interface SeoFooterProps {
   currentDistrictName?: string;
@@ -200,6 +200,13 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
               <ShieldAlert className="w-3.5 h-3.5" />
               1912 &amp; CGRF Guide
             </Link>
+            <Link
+              href="/history"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-xs font-medium transition-colors"
+            >
+              <History className="w-3.5 h-3.5 text-primary-400" />
+              Outage Archive
+            </Link>
             <a
               href="https://dhbvn.org.in"
               target="_blank"
@@ -217,10 +224,27 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
       {(() => {
         const currentSlug = currentDistrictName ? slugFor(currentDistrictName) : '';
         const localSectors = getSectorsForDistrict(currentSlug);
-        const sectorsToShow = localSectors.length > 0 ? localSectors : WAVE1_SECTORS.slice(0, 12);
+        const fallbackKeys = new Set([
+          'gurugram/sector-57',
+          'gurugram/dlf-phase-3',
+          'faridabad/ballabgarh',
+          'faridabad/nit-3',
+          'hisar/model-town',
+          'rewari/dharuhera',
+          'bhiwani/city-bhiwani',
+          'sirsa/city-sirsa',
+          'jind/city-jind',
+          'palwal/palwal-city',
+          'fatehabad/city-fatehabad',
+          'mahendargarh/narnaul',
+        ]);
+        const sectorsToShow =
+          localSectors.length > 0
+            ? localSectors
+            : WAVE1_SECTORS.filter((s) => fallbackKeys.has(`${s.districtSlug}/${s.slug}`));
         const heading = localSectors.length > 0
           ? `${currentDistrictName} Sector & Colony Power Cut Trackers`
-          : 'Popular Gurugram, Faridabad & Hisar Sector Trackers';
+          : 'Popular Haryana Sector & Town Trackers';
 
         return (
           <div className="mb-10">
