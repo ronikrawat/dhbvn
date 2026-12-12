@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { CheckCircle2, AlertCircle, Download, History, Zap, MapPin, Phone } from 'lucide-react';
@@ -178,14 +179,14 @@ export default function OutageDashboard({ initialDistrictId = '10', initialData 
                 label={currentDistrictName}
                 storageKey={`district_${selectedDistrict}`}
               />
-              <button
-                onClick={handleViewHistory}
+              <Link
+                href={historyRoute}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm eyebrow text-neutral-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all"
                 aria-label="View outage history"
               >
                 <History className="w-3.5 h-3.5" />
                 History
-              </button>
+              </Link>
               <button
                 onClick={handleDownloadPDF}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm eyebrow text-neutral-400 hover:text-primary-400 hover:bg-primary-500/10 transition-all"

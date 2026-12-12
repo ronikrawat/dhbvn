@@ -40,6 +40,28 @@ export default function Home() {
     return pa - pb;
   });
 
+  const featuredSectorSlugs = new Set([
+    'gurugram/sector-57',
+    'gurugram/sector-56',
+    'gurugram/dlf-phase-3',
+    'gurugram/dlf-phase-1',
+    'gurugram/sector-14',
+    'gurugram/sector-43',
+    'faridabad/ballabgarh',
+    'faridabad/nit-3',
+    'faridabad/old-faridabad',
+    'faridabad/sector-21',
+    'faridabad/sector-15',
+    'faridabad/sector-75',
+    'hisar/model-town',
+    'hisar/sector-14',
+    'hisar/urban-estate',
+    'rewari/dharuhera',
+  ]);
+  const featuredSectors = WAVE1_SECTORS.filter((s) =>
+    featuredSectorSlugs.has(`${s.districtSlug}/${s.slug}`)
+  );
+
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -144,7 +166,7 @@ export default function Home() {
           </h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
-          {WAVE1_SECTORS.slice(0, 16).map((s) => (
+          {featuredSectors.map((s) => (
             <Link
               key={`${s.districtSlug}-${s.slug}`}
               href={`/${s.districtSlug}/${s.slug}`}

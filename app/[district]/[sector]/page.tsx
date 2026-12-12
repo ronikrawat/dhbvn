@@ -61,9 +61,9 @@ export default async function SectorRoute({ params }: RouteParams) {
   const substations = [...new Set(feeders.map(f => f.ss_name))];
 
   const districtRoute = routeForDistrictId(sector.districtId);
-  const historyRoute = sector.districtId === 10 ? '/history' : `/${sector.districtSlug}/history`;
+  const historyRoute = `/${sector.districtSlug}/history`;
   const canonical = `${SITE_URL}/${sector.districtSlug}/${sector.slug}`;
-  const siblingSectors = getSectorsForDistrict(sector.districtSlug).filter(s => s.slug !== sector.slug).slice(0, 8);
+  const siblingSectors = getSectorsForDistrict(sector.districtSlug).filter(s => s.slug !== sector.slug);
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
