@@ -178,11 +178,11 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
       : []),
   ];
 
+  const isGurugram = currentDistrictName === 'Gurugram';
   const faqs = isFaridabad ? [...faridabadFaqs, ...generalFaqs] : generalFaqs;
-  const schemaFaqs =
-    currentDistrictName === 'Gurugram'
-      ? [...GURUGRAM_FAQS.map(({ question, answer }) => ({ question, answer })), ...faqs]
-      : faqs;
+  const schemaFaqs = isGurugram
+    ? GURUGRAM_FAQS.map(({ question, answer }) => ({ question, answer }))
+    : faqs;
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -338,33 +338,35 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
       </div>
 
       {/* ── Frequently Asked Questions (FAQ) ── */}
-      <div className="mb-12">
-        <div className="flex items-center gap-2 mb-6">
-          <HelpCircle className="w-4 h-4 text-primary-400" />
-          <h2 className="text-base font-semibold text-foreground">
-            Frequently Asked Questions — Haryana Power Cut &amp; Light Kab Aayegi
-          </h2>
+      {!isGurugram && (
+        <div className="mb-12">
+          <div className="flex items-center gap-2 mb-6">
+            <HelpCircle className="w-4 h-4 text-primary-400" />
+            <h2 className="text-base font-semibold text-foreground">
+              Frequently Asked Questions — Haryana Power Cut &amp; Light Kab Aayegi
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {faqs.map((faq, i) => (
+              <div
+                key={i}
+                className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-4"
+              >
+                <h3 className="text-sm font-semibold text-foreground mb-2">
+                  {faq.question}
+                </h3>
+                {faq.render ? (
+                  faq.render()
+                ) : (
+                  <p className="text-xs text-neutral-400 leading-relaxed">
+                    {faq.answer}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-4"
-            >
-              <h3 className="text-sm font-semibold text-foreground mb-2">
-                {faq.question}
-              </h3>
-              {faq.render ? (
-                faq.render()
-              ) : (
-                <p className="text-xs text-neutral-400 leading-relaxed">
-                  {faq.answer}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
 
       {/* ── RWA Embeddable Widget Snippet ── */}
       <div className="rounded-lg border border-neutral-800 bg-neutral-900/40 p-4">
