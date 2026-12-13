@@ -12,6 +12,8 @@ interface SeoFooterProps {
 
 export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
   const isFaridabad = currentDistrictName === 'Faridabad';
+  const isGurugram = currentDistrictName === 'Gurugram';
+  const hasDistrictSpecificFaqs = isFaridabad || isGurugram;
 
   type FaqItem = {
     question: string;
@@ -42,8 +44,20 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
     },
   ];
 
+  const gurugramFaqs: FaqItem[] = GURUGRAM_FAQS.map((g) => ({
+    question: g.question,
+    answer: g.answer,
+    render: () => (
+      <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
+        {g.paragraphs.map((p, idx) => (
+          <p key={idx}>{p}</p>
+        ))}
+      </div>
+    ),
+  }));
+
   const generalFaqs: FaqItem[] = [
-    ...(!isFaridabad
+    ...(!hasDistrictSpecificFaqs
       ? [
           {
             question: 'How can I check if there is a DHBVN power cut in my area right now?',
@@ -167,7 +181,7 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
         </div>
       ),
     },
-    ...(!isFaridabad
+    ...(!hasDistrictSpecificFaqs
       ? [
           {
             question: 'Haryana me light kab aayegi today? (When will electricity come back in my area?)',
@@ -178,16 +192,16 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
       : []),
   ];
 
-  const isGurugram = currentDistrictName === 'Gurugram';
-  const faqs = isFaridabad ? [...faridabadFaqs, ...generalFaqs] : generalFaqs;
-  const schemaFaqs = isGurugram
-    ? GURUGRAM_FAQS.map(({ question, answer }) => ({ question, answer }))
-    : faqs;
+  const faqs = isFaridabad
+    ? [...faridabadFaqs, ...generalFaqs]
+    : isGurugram
+      ? [...gurugramFaqs, ...generalFaqs]
+      : generalFaqs;
 
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: schemaFaqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
@@ -338,35 +352,35 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
       </div>
 
       {/* ── Frequently Asked Questions (FAQ) ── */}
-      {!isGurugram && (
-        <div className="mb-12">
-          <div className="flex items-center gap-2 mb-6">
-            <HelpCircle className="w-4 h-4 text-primary-400" />
-            <h2 className="text-base font-semibold text-foreground">
-              Frequently Asked Questions — Haryana Power Cut &amp; Light Kab Aayegi
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {faqs.map((faq, i) => (
-              <div
-                key={i}
-                className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-4"
-              >
-                <h3 className="text-sm font-semibold text-foreground mb-2">
-                  {faq.question}
-                </h3>
-                {faq.render ? (
-                  faq.render()
-                ) : (
-                  <p className="text-xs text-neutral-400 leading-relaxed">
-                    {faq.answer}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
+      <div className="mb-12">
+        <div className="flex items-center gap-2 mb-6">
+          <HelpCircle className="w-4 h-4 text-primary-400" />
+          <h2 className="text-base font-semibold text-foreground">
+            {isGurugram
+              ? 'Frequently Asked Questions About Power Cuts in Gurugram'
+              : 'Frequently Asked Questions — Haryana Power Cut & Light Kab Aayegi'}
+          </h2>
         </div>
-      )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {faqs.map((faq, i) => (
+            <div
+              key={i}
+              className="rounded-lg border border-neutral-800/80 bg-neutral-900/30 p-4"
+            >
+              <h3 className="text-sm font-semibold text-foreground mb-2">
+                {faq.question}
+              </h3>
+              {faq.render ? (
+                faq.render()
+              ) : (
+                <p className="text-xs text-neutral-400 leading-relaxed">
+                  {faq.answer}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ── RWA Embeddable Widget Snippet ── */}
       <div className="rounded-lg border border-neutral-800 bg-neutral-900/40 p-4">
