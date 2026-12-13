@@ -43,7 +43,7 @@ const URGENCY_CHIP: Record<UrgencyLevel, {
 
 /** Urgency time-range definitions — single source of truth, derived from URGENCY_CHIP for label/color */
 const URGENCY_DEFINITION: Record<UrgencyLevel, string> = {
-  major: 'Restore >4h',
+  major: 'Restore >4h or no ERT',
   moderate: 'Restore 1–4h',
   minor: 'Restore <1h',
 };
