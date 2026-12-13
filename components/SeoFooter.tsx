@@ -10,83 +10,122 @@ interface SeoFooterProps {
 }
 
 export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
-  const faqs = [
+  const isFaridabad = currentDistrictName === 'Faridabad';
+
+  type FaqItem = {
+    question: string;
+    answer: string;
+    render?: () => React.ReactNode;
+  };
+
+  const faridabadFaqs: FaqItem[] = [
     {
-      question: 'How can I check if there is a DHBVN power cut in my area right now?',
+      question: 'When will electricity come back in Faridabad?',
       answer:
-        'Visit the DHBVN Power Cut Status Tracker (https://www.dhbvnpowercut.in/) and select your district, then search for your sector, colony, village, or feeder. Where available, you can see affected areas or feeder name, power cut start time, reason for the outage, expected restoration time (ERT), and last updated time. If your area is not listed, it may be a local transformer, pole, cable, or individual connection fault — contact DHBVN on 1912. Note: This tracker is an independent information service and is not the official DHBVN website.',
-      render: () => (
-        <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
-          <p>
-            Visit the{' '}
-            <Link href="/" className="text-primary-400 hover:text-primary-300 underline">
-              DHBVN Power Cut Status Tracker
-            </Link>{' '}
-            and select your district. You can then search for your sector, colony, village or feeder to check the available outage information.
-          </p>
-          <p>Where information is available, you can see:</p>
-          <ul className="list-disc pl-4 space-y-0.5 text-neutral-300">
-            <li>Affected areas or feeder name</li>
-            <li>Power cut start time</li>
-            <li>Reason for the outage, if reported</li>
-            <li>Expected restoration time (ERT), if available</li>
-            <li>Last updated time</li>
-          </ul>
-          <p>
-            If your area is not listed, it does not necessarily mean there is no power cut. The problem may be limited to a local transformer, electricity pole, cable or individual connection. For confirmation or to report a power supply problem, contact DHBVN on <strong className="text-neutral-200">1912</strong>.
-          </p>
-          <p className="text-neutral-500 italic">
-            Note: This tracker is an independent information service and is not the official DHBVN website.
-          </p>
-        </div>
-      ),
+        'Electricity restoration time in Faridabad depends on the cause of the outage and the affected feeder. Check the live Faridabad power cut status above to see whether DHBVN has reported an outage, which areas are affected, and whether an expected restoration time (ERT) is available. If a restoration time is displayed, treat it as the latest available estimate, not a guaranteed switching-on time. If the ERT is marked "Not specified", a confirmed restoration estimate is not currently available.',
     },
     {
-      question: 'Why does the expected restoration time (ERT) show "Not specified"?',
+      question: 'Why is there a power cut in Faridabad today?',
       answer:
-        '"Not specified" means that a restoration time is not available in the outage information currently displayed by the tracker. It does not mean that the power supply has been restored or that electricity will return shortly. This can happen during an unexpected feeder trip, an equipment fault, or an unscheduled breakdown when a restoration estimate has not yet been provided. Check the latest update time and remarks, or contact DHBVN on 1912 for an update.',
-      render: () => (
-        <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
-          <p>
-            &ldquo;Not specified&rdquo; means that a restoration time is not available in the outage information currently displayed by the tracker. It does not mean that the power supply has been restored or that electricity will return shortly.
-          </p>
-          <p>
-            This can happen during an unexpected feeder trip, an equipment fault or an unscheduled breakdown, when a restoration estimate has not yet been provided.
-          </p>
-          <p>
-            Check the latest update time and any remarks shown for the outage. If your area remains without electricity, contact DHBVN on <strong className="text-neutral-200">1912</strong> for an update.
-          </p>
-        </div>
-      ),
+        'Power cuts in Faridabad may occur due to scheduled maintenance, feeder faults, damaged distribution lines, transformer problems, cable damage, or other electricity-network issues. Check the outage remarks on this page to see whether DHBVN has reported a specific reason. If no reason is listed, the cause has not been established by the information currently available to this tracker.',
     },
     {
-      question: 'How long can a scheduled DHBVN power cut last?',
+      question: 'When is electricity coming back in my area?',
       answer:
-        "As per DHBVN's published guidelines (Sales Circular SC No. D-04-2021), a scheduled power outage should normally not exceed 8 hours in a day, and electricity should preferably be restored by 6:00 PM. DHBVN may also inform consumers by SMS at least 24 hours in advance. For example, if a scheduled shutdown starts at 10:00 AM, supply would normally be expected to return by 6:00 PM. Unexpected faults and equipment breakdowns may require a different restoration time. If supply is not restored as expected, contact DHBVN on 1912 and keep your complaint reference number.",
+        'Find your sector, colony, village, or feeder in the affected-area details above to check which feeder is reporting an outage and whether an expected restoration time is available. If your locality is not listed, your problem may involve a local transformer, distribution cable, or individual connection not reflected in feeder-level data — contact DHBVN on 1912 for a connection-specific update.',
+    },
+    {
+      question: 'When will electricity come back in my area today in Faridabad?',
+      answer:
+        'For an outage happening today, check the latest reported update and its timestamp before relying on an earlier restoration estimate, and use any revised ERT or outage remarks shown by DHBVN. If there is no current estimate, there is no verified restoration time in the tracker — contact DHBVN on 1912 or 1800-180-4334 to register a complaint and request an area update.',
+    },
+  ];
+
+  const generalFaqs: FaqItem[] = [
+    ...(!isFaridabad
+      ? [
+          {
+            question: 'How can I check if there is a DHBVN power cut in my area right now?',
+            answer:
+              'Visit the DHBVN Power Cut Status Tracker (https://www.dhbvnpowercut.in/) and select your district, then search for your sector, colony, village, or feeder. Where available, you can see affected areas or feeder name, power cut start time, reason for the outage, expected restoration time (ERT), and last updated time. If your area is not listed, it may be a local transformer, pole, cable, or individual connection fault — contact DHBVN on 1912. Note: This tracker is an independent information service and is not the official DHBVN website.',
+            render: () => (
+              <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
+                <p>
+                  Visit the{' '}
+                  <Link href="/" className="text-primary-400 hover:text-primary-300 underline">
+                    DHBVN Power Cut Status Tracker
+                  </Link>{' '}
+                  and select your district. You can then search for your sector, colony, village or feeder to check the available outage information.
+                </p>
+                <p>Where information is available, you can see:</p>
+                <ul className="list-disc pl-4 space-y-0.5 text-neutral-300">
+                  <li>Affected areas or feeder name</li>
+                  <li>Power cut start time</li>
+                  <li>Reason for the outage, if reported</li>
+                  <li>Expected restoration time (ERT), if available</li>
+                  <li>Last updated time</li>
+                </ul>
+                <p>
+                  If your area is not listed, it does not necessarily mean there is no power cut. The problem may be limited to a local transformer, electricity pole, cable or individual connection. For confirmation or to report a power supply problem, contact DHBVN on <strong className="text-neutral-200">1912</strong>.
+                </p>
+                <p className="text-neutral-500 italic">
+                  Note: This tracker is an independent information service and is not the official DHBVN website.
+                </p>
+              </div>
+            ),
+          },
+        ]
+      : []),
+    {
+      question: 'Why does Expected Restoration Time show "Not specified"?',
+      answer:
+        '"Not specified" means that a restoration estimate is not present in the outage information currently available to this tracker. It does not confirm that electricity has been restored or that power will return shortly. Check the latest outage remarks and update time for any new information, or contact DHBVN on 1912 for a connection-specific update if your area remains without electricity.',
+    },
+    {
+      question: 'What is the difference between scheduled maintenance and a breakdown?',
+      answer:
+        "Scheduled maintenance is planned work announced in advance, whereas a breakdown is an unplanned interruption caused by a line, cable, or equipment fault. Under DHBVN's scheduled-outage circular (SC No. D-04-2021), planned shutdowns should normally not exceed 8 hours in a day and should preferably be restored by 6:00 PM; for unexpected breakdowns, Haryana Right to Service timelines vary by fault category (such as fuse-off, overhead line, underground cable, or transformer failure) and urban vs. rural area, rather than carrying a single guaranteed restoration time.",
       render: () => (
         <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
           <p>
-            As per DHBVN&apos;s published guidelines, a scheduled power outage should normally not exceed <strong className="text-neutral-200">8 hours in a day</strong>, and electricity should preferably be restored by <strong className="text-neutral-200">6:00 PM</strong>.
+            Scheduled maintenance is planned work announced in advance, while a breakdown is an unplanned interruption from a line, cable, or equipment fault.
           </p>
           <p>
-            The scheduled interruption period should be mentioned in a public notice for the affected area. DHBVN may also inform consumers by SMS at least 24 hours in advance. For example, if a scheduled shutdown starts at 10:00 AM, supply would normally be expected to return by 6:00 PM.
-          </p>
-          <p>
-            These guidelines relate to scheduled outages. Unexpected faults and equipment breakdowns may require a different restoration time. If the power supply is not restored as expected, contact DHBVN on <strong className="text-neutral-200">1912</strong> and keep your complaint reference number.
-          </p>
-          <p>
-            Official reference:{' '}
+            For <strong className="text-neutral-200">scheduled outages</strong>, DHBVN circular{' '}
             <a
               href="https://dhbvn.org.in/staticContent/saleregulation/salecircular/circular2021/SC_No._D-04-2021.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary-400 hover:text-primary-300 underline"
             >
-              DHBVN Scheduled Outage Guidelines (PDF)
+              SC No. D-04-2021
+            </a>{' '}
+            states planned shutdowns should normally not exceed 8 hours in a day and should preferably be restored by 6:00 PM.
+          </p>
+          <p>
+            For <strong className="text-neutral-200">unplanned breakdowns</strong>, Haryana Right to Service timelines depend on fault category and urban/rural area (see{' '}
+            <a
+              href="https://dhbvn.org.in/staticContent/new/RTS/Timelines_Authorities.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-400 hover:text-primary-300 underline"
+            >
+              DHBVN RTS Timelines
             </a>
+            ) — actual restoration varies by fault severity.
           </p>
         </div>
       ),
+    },
+    {
+      question: 'How often is the DHBVN power cut status updated?',
+      answer:
+        'The dashboard polls DHBVN every 5 minutes while open (backed by a 5-minute CDN cache). There are three distinct timestamps: the feed refresh interval (5 minutes), the "updated HH:mm" check time shown on the board, and the original DHBVN outage Start Time logged when the outage was reported.',
+    },
+    {
+      question: 'What is the DHBVN toll-free electricity complaint number?',
+      answer:
+        'You can register an electricity complaint with DHBVN by calling their 24x7 toll-free helpline at 1912 or 1800-180-4334, or via the official DHBVN portal (dhbvn.org.in).',
     },
     {
       question: 'Which districts in Haryana are covered by DHBVN and UHBVN?',
@@ -127,27 +166,18 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
         </div>
       ),
     },
-    {
-      question: 'How often is the DHBVN power cut status updated?',
-      answer:
-        'The tracker queries the official DHBVN operational outage feed every 5 minutes in real time. It displays active feeder outages, start times, reasons, and expected restoration windows.',
-    },
-    {
-      question: 'What is the DHBVN toll-free electricity complaint number?',
-      answer:
-        'You can register an electricity complaint with DHBVN by calling their 24x7 toll-free helpline at 1912 or 1800-180-4334. You can also send an SMS with your 10-digit account number to 9212340005 or register via the official DHBVN portal.',
-    },
-    {
-      question: 'Haryana me light kab aayegi today? (When will electricity come back in my area?)',
-      answer:
-        "Select your district (such as Gurgaon/Gurugram, Faridabad, Ballabgarh, or Hisar) and search your sector, colony, or feeder name to check the Expected Restoration Time (ERT) for today's electricity cut. For planned DHBVN power cut schedules, the exact end time is listed; for unscheduled faults, DHBVN updates the restoration time once linemen inspect the line.",
-    },
-    {
-      question: 'Why is there a power cut in Gurgaon (Gurugram) or Faridabad today?',
-      answer:
-        'Most electricity issues in Gurgaon (Gurugram), Faridabad, and Ballabgarh happen for two reasons: scheduled DHBVN maintenance (transformer or line work) or unscheduled tripping caused by peak summer load, cable faults, or weather. Any reported reason appears directly next to your feeder on the live board.',
-    },
+    ...(!isFaridabad
+      ? [
+          {
+            question: 'Haryana me light kab aayegi today? (When will electricity come back in my area?)',
+            answer:
+              "Select your district and search your sector, colony, or feeder name to check the Expected Restoration Time (ERT) for today's electricity cut. For planned DHBVN schedules, the listed end time is shown; for unscheduled faults, DHBVN updates the estimate once the fault is assessed.",
+          },
+        ]
+      : []),
   ];
+
+  const faqs = isFaridabad ? [...faridabadFaqs, ...generalFaqs] : generalFaqs;
 
   const faqSchema = {
     '@context': 'https://schema.org',

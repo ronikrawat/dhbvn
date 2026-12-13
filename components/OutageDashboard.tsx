@@ -280,10 +280,10 @@ export default function OutageDashboard({ initialDistrictId = '10', initialData 
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-emerald-300 font-display">
-                  All Monitored Feeders Operational in {currentDistrictName}
+                  No Active Feeder Outage Records in {currentDistrictName}
                 </p>
                 <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">
-                  DHBVN operational logs report zero active 11kV/33kV feeder breakdowns in {currentDistrictName} right now. If your specific building or street has an outage, it may be a local transformer fuse or service cable issue — call DHBVN 24x7 toll-free at <a href="tel:1912" className="text-primary-400 underline font-mono">1912</a>.
+                  The available DHBVN feeder feed currently shows zero active outage records for {currentDistrictName}. A missing record does not confirm that every locality has electricity — localized transformer, cable, or individual connection faults may not appear here. For a connection-specific update, call <a href="tel:1912" className="text-primary-400 underline font-mono">1912</a>.
                 </p>
               </div>
             </div>
