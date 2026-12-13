@@ -3,6 +3,7 @@ import { DISTRICTS } from '@/lib/district';
 import { routeForDistrictId, slugFor } from '@/lib/district-slug';
 import { WAVE1_SECTORS, getSectorsForDistrict } from '@/lib/sectors';
 import { SITE_URL } from '@/lib/dhbvn-config';
+import { GURUGRAM_FAQS } from '@/lib/gurugram-faqs';
 import { Phone, ExternalLink, HelpCircle, MapPin, Zap, ShieldAlert, Code2, History } from 'lucide-react';
 
 interface SeoFooterProps {
@@ -178,11 +179,15 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
   ];
 
   const faqs = isFaridabad ? [...faridabadFaqs, ...generalFaqs] : generalFaqs;
+  const schemaFaqs =
+    currentDistrictName === 'Gurugram'
+      ? [...GURUGRAM_FAQS.map(({ question, answer }) => ({ question, answer })), ...faqs]
+      : faqs;
 
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
+    mainEntity: schemaFaqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {

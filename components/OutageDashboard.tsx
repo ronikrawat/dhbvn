@@ -20,6 +20,7 @@ import { useRemoteData } from '@/lib/use-remote-data';
 import { SeoFooter } from '@/components/SeoFooter';
 import { SiteFooter } from '@/components/SiteFooter';
 import { OutageAlertButton } from '@/components/OutageAlertButton';
+import { GurugramFaqAccordion } from '@/components/GurugramFaqAccordion';
 import { trackEvent } from '@/lib/track';
 
 const FEED_REFRESH_MS = 5 * 60 * 1000;
@@ -321,6 +322,8 @@ export default function OutageDashboard({ initialDistrictId = '10', initialData 
           />
         </div>
       )}
+
+      {selectedDistrict === '8' && <GurugramFaqAccordion />}
 
       <SeoFooter currentDistrictName={currentDistrictName} />
 
