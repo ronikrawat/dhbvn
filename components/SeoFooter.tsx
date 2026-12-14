@@ -4,6 +4,7 @@ import { routeForDistrictId, slugFor } from '@/lib/district-slug';
 import { WAVE1_SECTORS, getSectorsForDistrict } from '@/lib/sectors';
 import { SITE_URL } from '@/lib/dhbvn-config';
 import { GURUGRAM_FAQS } from '@/lib/gurugram-faqs';
+import { getDistrictFaqs } from '@/lib/district-faqs';
 import { Phone, ExternalLink, HelpCircle, MapPin, Zap, ShieldAlert, Code2, History } from 'lucide-react';
 
 interface SeoFooterProps {
@@ -13,7 +14,8 @@ interface SeoFooterProps {
 export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
   const isFaridabad = currentDistrictName === 'Faridabad';
   const isGurugram = currentDistrictName === 'Gurugram';
-  const hasDistrictSpecificFaqs = isFaridabad || isGurugram;
+  const otherDistrictFaqs = !isFaridabad && !isGurugram ? getDistrictFaqs(currentDistrictName) : [];
+  const hasDistrictSpecificFaqs = isFaridabad || isGurugram || otherDistrictFaqs.length > 0;
 
   type FaqItem = {
     question: string;
@@ -192,11 +194,25 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
       : []),
   ];
 
+  const otherDistrictFaqItems: FaqItem[] = otherDistrictFaqs.map((d) => ({
+    question: d.question,
+    answer: d.answer,
+    render: () => (
+      <div className="space-y-2 text-xs text-neutral-400 leading-relaxed">
+        {d.paragraphs.map((p, idx) => (
+          <p key={idx}>{p}</p>
+        ))}
+      </div>
+    ),
+  }));
+
   const faqs = isFaridabad
     ? [...faridabadFaqs, ...generalFaqs]
     : isGurugram
       ? [...gurugramFaqs, ...generalFaqs]
-      : generalFaqs;
+      : otherDistrictFaqItems.length > 0
+        ? [...otherDistrictFaqItems, ...generalFaqs]
+        : generalFaqs;
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -358,7 +374,9 @@ export function SeoFooter({ currentDistrictName }: SeoFooterProps) {
           <h2 className="text-base font-semibold text-foreground">
             {isGurugram
               ? 'Frequently Asked Questions About Power Cuts in Gurugram'
-              : 'Frequently Asked Questions — Haryana Power Cut & Light Kab Aayegi'}
+              : otherDistrictFaqItems.length > 0
+                ? `Frequently Asked Questions About Power Cuts in ${currentDistrictName}`
+                : 'Frequently Asked Questions — Haryana Power Cut & Light Kab Aayegi'}
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
