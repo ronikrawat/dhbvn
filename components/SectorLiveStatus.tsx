@@ -14,6 +14,9 @@ interface SectorLiveStatusProps {
   sectorSlug: string;
   districtSlug: string;
   matchTokens: string[];
+  initialData?: DHBVNData[];
+  initialFetchedAt?: string;
+  catalogFeederCount?: number;
 }
 
 export function SectorLiveStatus({
@@ -23,8 +26,13 @@ export function SectorLiveStatus({
   sectorSlug,
   districtSlug,
   matchTokens,
+  initialData,
+  initialFetchedAt,
+  catalogFeederCount,
 }: SectorLiveStatusProps) {
-  const [feed, retry] = useRemoteData<DHBVNData[]>(`/api/dhbvn?district=${districtId}`);
+  const [feed, retry] = useRemoteData<DHBVNData[]>(`/api/dhbvn?district=${districtId}`, {
+    initialData,
+  });
   const loading = feed.status === 'loading';
   const error = feed.status === 'error' ? feed.error : null;
   const rows = feed.status === 'ready' ? feed.data : [];
@@ -43,7 +51,9 @@ export function SectorLiveStatus({
     <div className="rounded-sm board-panel p-5 mb-8">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b border-neutral-800">
         <div>
-          <p className="eyebrow text-primary-400 mb-1">LIVE DHBVN TELEMETRY · POLLED EVERY 5 MIN</p>
+          <p className="eyebrow text-primary-400 mb-1">
+            DHBVN TELEMETRY · {initialFetchedAt ? `SNAPSHOT ${initialFetchedAt}` : 'POLLED EVERY 5 MIN'}
+          </p>
           <h2 className="text-lg font-display font-semibold text-foreground">
             {sectorName}, {districtName} — Current Grid Status
           </h2>
@@ -86,7 +96,27 @@ export function SectorLiveStatus({
         </div>
       )}
 
-      {!loading && !error && sectorMatches.length === 0 && (
+      {!loading && !error && sectorMatches.length === 0 && catalogFeederCount === 0 && (
+        <div className="flex items-start gap-3 p-4 rounded-sm border border-amber-500/30 bg-amber-950/15">
+          <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-amber-300">
+              District-Level Status Only — No Dedicated Feeder Mapping for {sectorName}
+            </p>
+            <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
+              No dedicated feeder mapping is currently available in our public catalog for {sectorName}, so locality-specific outage status cannot be confirmed automatically.{' '}
+              {rows.length > 0
+                ? `Across ${districtName}, ${rows.length} feeder outage(s) are currently reported in the live DHBVN feed.`
+                : `Across ${districtName}, no feeder outages are currently reported in the live DHBVN feed.`}{' '}
+              Check the full {districtName} live board for your colony or feeder name, or call toll-free{' '}
+              <a href="tel:1912" className="text-primary-400 underline font-mono">1912</a>{' '}
+              to confirm supply status for your connection.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {!loading && !error && sectorMatches.length === 0 && catalogFeederCount !== 0 && (
         <div className="flex items-start gap-3 p-4 rounded-sm border border-emerald-500/30 bg-emerald-950/15">
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
           <div className="min-w-0 flex-1">

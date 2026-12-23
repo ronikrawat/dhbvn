@@ -42,7 +42,9 @@ const xmlParser = new XMLParser({
 });
 
 // https://chs.dhbvn.org.in/UI/Form?FormId=11996
-const DHBVN_API_URL = 'https://chs.dhbvn.org.in/api/AppsavyServices/GetRelationalDataA';
+const DHBVN_API_URL =
+    process.env.DHBVN_API_URL ||
+    'https://chs.dhbvn.org.in/api/AppsavyServices/GetRelationalDataA';
 
 function generatePayload(districtValue: string = "10") {
     const xmlTemplate = `<?xml version="1.0"?><Request VERSION="2" LANGUAGE_ID="1" LOCATION=""><Company Company_Id="93" /><Project Project_Id="304" /><User User_Id="Anonymous" /><IUVLogin IUVLogin_Id="Anonymous" /><ROLE ROLE_ID="1595" /><Event Control_Id="130404" /><Child Control_Id="125681" Report="HTML" AC_ID="163944"><Parent Control_Id="130402" Value="${districtValue}" Data_Form_Id=""/></Child></Request>`;
@@ -71,7 +73,11 @@ const RAW_CACHE_TTL_MS = 60 * 1000;
  * Shared helper: fetch DHBVN XML, parse, extract all raw rows.
  * No filtering, no grouping — just raw DHBVNData[] from every valid row.
  */
-async function fetchAllRawRows(district: string): Promise<DHBVNData[]> {
+async function fetchAllRawRows(
+    district: string,
+    signal?: AbortSignal,
+    revalidateSeconds?: number,
+): Promise<DHBVNData[]> {
     const headers = {
         'formid': DHBVN_CONFIG.FORM_ID,
         'appsavylogin': DHBVN_CONFIG.LOGIN,
@@ -84,13 +90,25 @@ async function fetchAllRawRows(district: string): Promise<DHBVNData[]> {
 
     const payload = generatePayload(district);
 
-    const response = await fetch(DHBVN_API_URL, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(payload),
-        cache: 'no-store',
-        next: { revalidate: 0 }
-    });
+    const fetchOptions: RequestInit & { next: { revalidate: number } } =
+        typeof revalidateSeconds === 'number' && revalidateSeconds > 0
+            ? {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(payload),
+                next: { revalidate: revalidateSeconds },
+                signal,
+            }
+            : {
+                method: 'POST',
+                headers,
+                body: JSON.stringify(payload),
+                cache: 'no-store',
+                next: { revalidate: 0 },
+                signal,
+            };
+
+    const response = await fetch(DHBVN_API_URL, fetchOptions);
 
     if (!response.ok) {
         throw new Error(`DHBVN API error: ${response.status} ${response.statusText}`);
@@ -132,32 +150,93 @@ async function fetchAllRawRows(district: string): Promise<DHBVNData[]> {
  * Used for history DB ingestion. No filtering, no grouping.
  * 60s per-instance cache + in-flight dedupe across concurrent callers.
  */
-const inFlightFetches = new Map<string, Promise<DHBVNData[]>>();
+interface InFlightEntry {
+    promise: Promise<DHBVNData[]>;
+    controller: AbortController;
+    waiters: number;
+}
 
-export async function fetchAllDHBVNRawRows(district: string): Promise<DHBVNData[]> {
+const inFlightFetches = new Map<string, InFlightEntry>();
+
+export async function fetchAllDHBVNRawRows(
+    district: string,
+    options?: { signal?: AbortSignal; revalidateSeconds?: number },
+): Promise<DHBVNData[]> {
     const key = String(district);
+    const signal = options?.signal;
+    const revalidateSeconds = options?.revalidateSeconds;
+    if (signal?.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+    }
+
     const cached = rawRowsCache.get(key);
     if (cached && Date.now() - cached.at < RAW_CACHE_TTL_MS) {
         return cached.rows;
     }
 
-    const pending = inFlightFetches.get(key);
-    if (pending) return pending;
+    let entry = inFlightFetches.get(key);
+    if (!entry) {
+        const controller = new AbortController();
+        const promise = fetchAllRawRows(key, controller.signal, revalidateSeconds)
+            .then(rows => {
+                rawRowsCache.set(key, { at: Date.now(), rows });
+                inFlightFetches.delete(key);
+                return rows;
+            })
+            .catch(error => {
+                // Drop the in-flight entry so the next caller retries immediately.
+                inFlightFetches.delete(key);
+                const msg = error instanceof Error ? error.message : String(error);
+                throw new Error(`fetchAllDHBVNRawRows failed for district "${key}": ${msg}`);
+            });
+        entry = { promise, controller, waiters: 0 };
+        inFlightFetches.set(key, entry);
+    }
 
-    const promise = fetchAllRawRows(key)
-        .then(rows => {
-            rawRowsCache.set(key, { at: Date.now(), rows });
-            inFlightFetches.delete(key);
-            return rows;
-        })
-        .catch(error => {
-            // Drop the in-flight entry so the next caller retries immediately.
-            inFlightFetches.delete(key);
-            const msg = error instanceof Error ? error.message : String(error);
-            throw new Error(`fetchAllDHBVNRawRows failed for district "${key}": ${msg}`);
-        });
-    inFlightFetches.set(key, promise);
-    return promise;
+    entry.waiters += 1;
+    let settled = false;
+
+    if (!signal) {
+        try {
+            return await entry.promise;
+        } finally {
+            settled = true;
+            entry.waiters = Math.max(0, entry.waiters - 1);
+        }
+    }
+
+    return new Promise<DHBVNData[]>((resolve, reject) => {
+        const onAbort = () => {
+            if (settled) return;
+            settled = true;
+            entry!.waiters = Math.max(0, entry!.waiters - 1);
+            // Cancel the upstream fetch only when no other caller is waiting on it.
+            if (entry!.waiters === 0) {
+                entry!.controller.abort();
+                inFlightFetches.delete(key);
+            }
+            reject(new DOMException('Aborted', 'AbortError'));
+        };
+
+        signal.addEventListener('abort', onAbort, { once: true });
+
+        entry!.promise.then(
+            rows => {
+                if (settled) return;
+                settled = true;
+                signal.removeEventListener('abort', onAbort);
+                entry!.waiters = Math.max(0, entry!.waiters - 1);
+                resolve(rows);
+            },
+            err => {
+                if (settled) return;
+                settled = true;
+                signal.removeEventListener('abort', onAbort);
+                entry!.waiters = Math.max(0, entry!.waiters - 1);
+                reject(err);
+            },
+        );
+    });
 }
 
 /**

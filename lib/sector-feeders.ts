@@ -23,6 +23,24 @@ const CIRCLE_FILES: Record<SectorDef['districtSlug'], string[]> = {
   mahendargarh: ['narnaul.json'],
 };
 
+function normalizeCatalogText(value: string): string {
+  return value.toUpperCase().replace(/[-_./]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function hasBoundaryTokenMatch(normalizedHay: string, rawToken: string): boolean {
+  const normalizedToken = normalizeCatalogText(rawToken);
+  if (!normalizedToken) return false;
+  // Prevent "SECTOR 9" matching "SECTOR 91" or "NIT" matching "UNITED",
+  // while allowing alphanumeric sector suffixes like "21P" or "16B".
+  const trailing = /[0-9]$/.test(normalizedToken) ? '(?![0-9])' : '(?![A-Z0-9])';
+  const pattern = new RegExp(`(?<![A-Z0-9])${escapeRegExp(normalizedToken)}${trailing}`);
+  return pattern.test(normalizedHay);
+}
+
 /**
  * Reads the static DHBVN feeder catalog on the server and returns real matching
  * feeders, substations, divisions, and subdivisions for a given sector.
@@ -42,10 +60,9 @@ export function getRealFeedersForSector(sector: SectorDef): FeederCatalogRow[] {
     }
   }
 
-  const tokens = sector.matchTokens.map(t => t.toUpperCase());
   const matched = allRows.filter(row => {
-    const hay = `${row.feeder_name} ${row.ss_name} ${row.sub_division} ${row.division}`.toUpperCase();
-    return tokens.some(tok => hay.includes(tok));
+    const hay = normalizeCatalogText(`${row.feeder_name} ${row.ss_name} ${row.sub_division} ${row.division}`);
+    return sector.matchTokens.some(tok => hasBoundaryTokenMatch(hay, tok));
   });
 
   // Deduplicate by cin_14 (or feeder+ss)

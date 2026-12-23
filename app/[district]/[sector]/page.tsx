@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, MapPin, Phone, Zap, History, ShieldAlert } from 'lucide-react';
 import { SITE_URL } from '@/lib/dhbvn-config';
+import { DHBVNData, fetchAllDHBVNRawRows, filterActiveOutages } from '@/lib/dhbvn-api';
 import { routeForDistrictId } from '@/lib/district-slug';
 import { WAVE1_SECTORS, getSector, getSectorsForDistrict } from '@/lib/sectors';
 import { getRealFeedersForSector } from '@/lib/sector-feeders';
@@ -50,10 +51,54 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   };
 }
 
+interface InitialOutageSnapshot {
+  data: DHBVNData[];
+  fetchedAtLabel: string;
+}
+
+function formatIstSnapshot(date: Date): string {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  }).format(date) + ' IST';
+}
+
+async function getInitialOutages(districtId: number): Promise<InitialOutageSnapshot | undefined> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3500);
+  try {
+    const raw = await fetchAllDHBVNRawRows(String(districtId), {
+      signal: controller.signal,
+      revalidateSeconds: revalidate,
+    });
+    return {
+      data: filterActiveOutages(raw),
+      fetchedAtLabel: formatIstSnapshot(new Date()),
+    };
+  } catch (err) {
+    // During initial `next build`, allow build to succeed with client fallback
+    // rather than failing the build or fabricating outage data.
+    if (process.env.NEXT_PHASE === 'phase-production-build') {
+      return undefined;
+    }
+    // During runtime ISR regeneration, throw so Next.js retains the last
+    // successfully cached HTML instead of overwriting it with a loading state.
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default async function SectorRoute({ params }: RouteParams) {
   const { district, sector: sectorSlug } = await params;
   const sector = getSector(district, sectorSlug);
   if (!sector) notFound();
+
+  const initialSnapshot = await getInitialOutages(sector.districtId);
 
   const feeders = getRealFeedersForSector(sector);
   const divisions = [...new Set(feeders.map(f => f.division))];
@@ -165,6 +210,9 @@ export default async function SectorRoute({ params }: RouteParams) {
           sectorSlug={sector.slug}
           districtSlug={sector.districtSlug}
           matchTokens={sector.matchTokens}
+          initialData={initialSnapshot?.data}
+          initialFetchedAt={initialSnapshot?.fetchedAtLabel}
+          catalogFeederCount={feeders.length}
         />
 
         {/* Real DHBVN Feeders & Substations */}
@@ -202,7 +250,7 @@ export default async function SectorRoute({ params }: RouteParams) {
             </div>
           ) : (
             <div className="p-4 rounded-sm board-panel text-xs text-neutral-400">
-              {sector.name} is served under DHBVN {sector.districtName} urban feeders. Use the{' '}
+              No dedicated feeder mapping is currently available in our public catalog for {sector.name}. {sector.name} is served under DHBVN {sector.districtName} urban feeders — use the{' '}
               <Link href={districtRoute} className="text-primary-400 underline">
                 full {sector.districtName} live board
               </Link>{' '}
