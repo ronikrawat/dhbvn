@@ -8,27 +8,23 @@ interface DistrictPageProps {
   district: District;
 }
 
-async function getInitialOutages(districtId: number): Promise<DHBVNData[]> {
+async function getInitialOutages(districtId: number): Promise<DHBVNData[] | undefined> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3500);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    const raw = await Promise.race([
-      fetchAllDHBVNRawRows(String(districtId)),
-      new Promise<DHBVNData[]>((resolve) => {
-        controller.signal.addEventListener('abort', () => resolve([]));
-      }),
-    ]);
-    clearTimeout(timer);
+    const raw = await fetchAllDHBVNRawRows(String(districtId), { signal: controller.signal });
     return filterActiveOutages(raw);
   } catch {
-    return [];
+    return undefined;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
 export default async function DistrictPage({ district }: DistrictPageProps) {
   const canonical = `${SITE_URL}/${slugFor(district.name)}`;
   const initialData = await getInitialOutages(district.id);
-  const quickAnswer = buildQuickAnswer(district.name, initialData);
+  const quickAnswer = buildQuickAnswer(district.name, initialData ?? []);
 
   const datasetSchema = {
     '@context': 'https://schema.org',

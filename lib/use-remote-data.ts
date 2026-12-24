@@ -105,14 +105,9 @@ export function useRemoteData<T>(url: string, { refreshMs, keepPrevious = false,
       : (INITIAL as Internal<T>),
   );
   const [attempt, setAttempt] = useState(0);
-  const lastStartRef = useRef(initialData !== undefined ? Date.now() : 0);
-  const usedInitialRef = useRef(false);
+  const lastStartRef = useRef(0);
 
   useEffect(() => {
-    if (initialData !== undefined && !usedInitialRef.current && attempt === 0 && (initialKey ?? url) === url) {
-      usedInitialRef.current = true;
-      return;
-    }
     const controller = new AbortController();
     lastStartRef.current = Date.now();
     dispatch({ type: 'start', key: url });
