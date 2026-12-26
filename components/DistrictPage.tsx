@@ -8,12 +8,20 @@ interface DistrictPageProps {
   district: District;
 }
 
-async function getInitialOutages(districtId: number): Promise<DHBVNData[] | undefined> {
+interface InitialDistrictSnapshot {
+  active: DHBVNData[];
+  raw: DHBVNData[];
+}
+
+async function getInitialOutages(districtId: number): Promise<InitialDistrictSnapshot | undefined> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3500);
   try {
     const raw = await fetchAllDHBVNRawRows(String(districtId), { signal: controller.signal });
-    return filterActiveOutages(raw);
+    return {
+      active: filterActiveOutages(raw),
+      raw,
+    };
   } catch {
     return undefined;
   } finally {
@@ -21,10 +29,31 @@ async function getInitialOutages(districtId: number): Promise<DHBVNData[] | unde
   }
 }
 
+function collectUniqueAreas(rows: DHBVNData[], excludeLower = new Set<string>(), limit = 40): string[] {
+  const seen = new Set<string>(excludeLower);
+  const out: string[] = [];
+  for (const row of rows) {
+    for (const rawArea of row.areas) {
+      const area = rawArea.trim();
+      if (!area) continue;
+      const key = area.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(area);
+      if (out.length >= limit) return out;
+    }
+  }
+  return out;
+}
+
 export default async function DistrictPage({ district }: DistrictPageProps) {
   const canonical = `${SITE_URL}/${slugFor(district.name)}`;
-  const initialData = await getInitialOutages(district.id);
+  const snapshot = await getInitialOutages(district.id);
+  const initialData = snapshot?.active;
   const quickAnswer = buildQuickAnswer(district.name, initialData ?? []);
+  const activeAreas = snapshot ? collectUniqueAreas(snapshot.active) : [];
+  const activeAreaKeys = new Set(activeAreas.map((a) => a.toLowerCase()));
+  const recentAreas = snapshot ? collectUniqueAreas(snapshot.raw, activeAreaKeys) : [];
 
   const datasetSchema = {
     '@context': 'https://schema.org',
@@ -86,6 +115,39 @@ export default async function DistrictPage({ district }: DistrictPageProps) {
       </div>
 
       <OutageDashboardLoader initialDistrictId={String(district.id)} initialData={initialData} />
+
+      {(activeAreas.length > 0 || recentAreas.length > 0) && (
+        <section
+          aria-label={`Areas affected in ${district.name}`}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8"
+        >
+          <div className="rounded-sm border border-neutral-800/80 bg-neutral-900/40 p-4 sm:p-5 space-y-3">
+            <h2 className="text-sm font-mono uppercase tracking-wider text-neutral-300">
+              Areas Affected in {district.name} (Active &amp; Recent DHBVN Feed)
+            </h2>
+            {activeAreas.length > 0 && (
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-primary-400 mb-1.5">
+                  Currently Active Areas ({activeAreas.length})
+                </p>
+                <p className="text-xs text-neutral-300 leading-relaxed">
+                  {activeAreas.join(' · ')}
+                </p>
+              </div>
+            )}
+            {recentAreas.length > 0 && (
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1.5">
+                  Recently Cleared in DHBVN Feed ({recentAreas.length})
+                </p>
+                <p className="text-xs text-neutral-400 leading-relaxed">
+                  {recentAreas.join(' · ')}
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
     </>
   );
 }
