@@ -52,6 +52,24 @@ export default async function HistoryRoute({ params }: RouteParams) {
   if (!district) notFound();
 
   const initialData = await getInitialDistrictHistory(district.id);
+  const canonical = `${SITE_URL}/${slugFor(district.name)}/history`;
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: district.name, item: `${SITE_URL}/${slugFor(district.name)}` },
+      { '@type': 'ListItem', position: 3, name: 'Outage History', item: canonical },
+    ],
+  };
 
-  return <HistoryTable districtId={district.id} districtName={district.name} initialData={initialData} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <HistoryTable districtId={district.id} districtName={district.name} initialData={initialData} />
+    </>
+  );
 }
