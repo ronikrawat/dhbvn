@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Faridabad Power Outage Tracker — Live DHBVN Updates';
+export const alt = 'DHBVN Power Outage Tracker — Live Haryana Updates';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -29,7 +29,7 @@ export default function OGImage() {
             Live signal — DHBVN feed
           </div>
           <div style={{ display: 'flex', color: '#6f665a', fontSize: 22, letterSpacing: 4, textTransform: 'uppercase' }}>
-            District Signal
+            12 Haryana Districts
           </div>
         </div>
 
@@ -39,7 +39,7 @@ export default function OGImage() {
             Power outage status board
           </div>
           <div style={{ display: 'flex', fontSize: 132, fontWeight: 800, lineHeight: 1, letterSpacing: -4, color: '#f5a623' }}>
-            Faridabad
+            Haryana
           </div>
         </div>
 

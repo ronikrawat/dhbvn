@@ -7,6 +7,8 @@ export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const dailyMod = new Date(now.toISOString().slice(0, 10) + 'T00:00:00Z');
+  const staticMod = new Date('2026-12-01T00:00:00Z');
   const baseUrl = SITE_URL.replace(/\/+$/, '');
 
   const districtPages: MetadataRoute.Sitemap = ALL_DISTRICT_SLUGS.map((slug) => ({
@@ -18,22 +20,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const sectorPages: MetadataRoute.Sitemap = WAVE1_SECTORS.map((s) => ({
     url: `${baseUrl}/${s.districtSlug}/${s.slug}`,
-    lastModified: now,
-    changeFrequency: 'hourly' as const,
+    lastModified: dailyMod,
+    changeFrequency: 'daily' as const,
     priority: 0.75,
   }));
 
   const historyPages: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/history`,
-      lastModified: now,
-      changeFrequency: 'hourly' as const,
+      lastModified: dailyMod,
+      changeFrequency: 'daily' as const,
       priority: 0.7,
     },
     ...ALL_DISTRICT_SLUGS.map((slug) => ({
       url: `${baseUrl}/${slug}/history`,
-      lastModified: now,
-      changeFrequency: 'hourly' as const,
+      lastModified: dailyMod,
+      changeFrequency: 'daily' as const,
       priority: 0.6,
     })),
   ];
@@ -47,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/dhbvn-complaint`,
-      lastModified: now,
+      lastModified: staticMod,
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },

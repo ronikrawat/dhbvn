@@ -112,7 +112,6 @@ const siteSchema = [
     logo: `${SITE_URL}/icon.png`,
     description:
       'Community power outage tracker providing real-time DHBVN feeder status and expected restoration times across Haryana districts.',
-    sameAs: ['https://dhbvn.org.in'],
   },
   {
     '@context': 'https://schema.org',

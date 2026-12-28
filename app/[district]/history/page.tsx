@@ -7,8 +7,10 @@ import {
 } from '@/lib/district-slug';
 import HistoryTable from '@/components/HistoryTable';
 import { SITE_URL } from '@/lib/dhbvn-config';
+import { getInitialDistrictHistory } from '@/lib/database/outage-history';
 
 export const dynamicParams = false;
+export const revalidate = 300;
 
 interface RouteParams {
   params: Promise<{ district: string }>;
@@ -49,5 +51,7 @@ export default async function HistoryRoute({ params }: RouteParams) {
 
   if (!district) notFound();
 
-  return <HistoryTable districtId={district.id} districtName={district.name} />;
+  const initialData = await getInitialDistrictHistory(district.id);
+
+  return <HistoryTable districtId={district.id} districtName={district.name} initialData={initialData} />;
 }

@@ -7,6 +7,7 @@ import { DHBVNData, fetchAllDHBVNRawRows, filterActiveOutages } from '@/lib/dhbv
 import { routeForDistrictId } from '@/lib/district-slug';
 import { WAVE1_SECTORS, getSector, getSectorsForDistrict } from '@/lib/sectors';
 import { getRealFeedersForSector } from '@/lib/sector-feeders';
+import { getRecentSectorHistory } from '@/lib/database/outage-history';
 import { SectorLiveStatus } from '@/components/SectorLiveStatus';
 import { SiteFooter } from '@/components/SiteFooter';
 
@@ -30,8 +31,12 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   if (!sector) return {};
 
   const canonical = `${SITE_URL}/${sector.districtSlug}/${sector.slug}`;
-  const title = `${sector.name} ${sector.districtName} Power Cut Today — Live DHBVN`;
-  const description = `Live DHBVN power cut status for ${sector.name}, ${sector.districtName} (${sector.landmarks}). Check 11kV feeder tripping, restoration times & 1912 helpline.`;
+  const hinglishTitle = `${sector.name} ${sector.districtName} Power Cut Today — Light Kab Aayegi`;
+  const title =
+    hinglishTitle.length <= 60
+      ? hinglishTitle
+      : `${sector.name} ${sector.districtName} Power Cut Today — Live DHBVN`;
+  const description = `Live DHBVN power cut in ${sector.name}, ${sector.districtName} (${sector.landmarks}) — updated every 5 min. Check 11kV feeder status, restoration time & 1912.`;
 
   return {
     title: title.slice(0, 60),
@@ -98,7 +103,10 @@ export default async function SectorRoute({ params }: RouteParams) {
   const sector = getSector(district, sectorSlug);
   if (!sector) notFound();
 
-  const initialSnapshot = await getInitialOutages(sector.districtId);
+  const [initialSnapshot, recentHistory] = await Promise.all([
+    getInitialOutages(sector.districtId),
+    getRecentSectorHistory(sector.districtId, sector.matchTokens, 8),
+  ]);
 
   const feeders = getRealFeedersForSector(sector);
   const divisions = [...new Set(feeders.map(f => f.division))];
@@ -264,6 +272,42 @@ export default async function SectorRoute({ params }: RouteParams) {
             </p>
           )}
         </section>
+
+        {/* Recent Historical Outages for this Sector */}
+        {recentHistory.length > 0 && (
+          <section className="mb-10">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 className="text-xl font-display font-semibold text-foreground">
+                Recent Power Cut History in {sector.name}
+              </h2>
+              <Link href={historyRoute} className="text-xs font-mono text-primary-400 hover:text-primary-300">
+                Full {sector.districtName} History →
+              </Link>
+            </div>
+            <div className="rounded-sm board-panel overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-neutral-800 text-left text-[11px] font-mono uppercase tracking-wider text-neutral-500">
+                    <th className="px-4 py-2.5">Feeder</th>
+                    <th className="px-4 py-2.5">Start Time</th>
+                    <th className="px-4 py-2.5">Restoration</th>
+                    <th className="px-4 py-2.5">Reason</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-neutral-800/50">
+                  {recentHistory.map((row) => (
+                    <tr key={row.id} className="hover:bg-neutral-900/60">
+                      <td className="px-4 py-2.5 font-mono text-neutral-200">{row.feeder}</td>
+                      <td className="px-4 py-2.5 font-mono text-neutral-400 whitespace-nowrap">{row.startTime}</td>
+                      <td className="px-4 py-2.5 font-mono text-neutral-400 whitespace-nowrap">{row.restorationTime || 'Not specified'}</td>
+                      <td className="px-4 py-2.5 text-neutral-400">{row.reason || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         {/* Hinglish Quick Help & Escalation */}
         <section className="rounded-sm board-panel p-5 mb-10">

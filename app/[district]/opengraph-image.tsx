@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { districtFromSlug, FARIDABAD_ID } from '@/lib/district-slug';
+import { districtFromSlug } from '@/lib/district-slug';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -13,7 +13,7 @@ interface Params {
 export default async function OGImage({ params }: Params) {
   const { district: slug } = await params;
   const district = districtFromSlug(slug);
-  const name = district && district.id !== FARIDABAD_ID ? district.name : 'Haryana';
+  const name = district ? district.name : 'Haryana';
 
   return new ImageResponse(
     (

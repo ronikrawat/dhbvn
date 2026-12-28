@@ -28,6 +28,7 @@ interface HistoryResponse {
 interface Props {
   districtId: number;
   districtName: string;
+  initialData?: HistoryResponse;
 }
 
 type SortField = 'feeder' | 'start_time' | 'restoration_time' | 'reason' | 'created_at';
@@ -56,7 +57,7 @@ function downloadCSV(rows: HistoryRow[], districtName: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function HistoryTable({ districtId, districtName }: Props) {
+export default function HistoryTable({ districtId, districtName, initialData }: Props) {
   // Query inputs (what the user asked for)
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(50);
@@ -80,9 +81,21 @@ export default function HistoryTable({ districtId, districtName }: Props) {
   });
   if (debouncedSearch) params.set('search', debouncedSearch);
 
+  const defaultParams = new URLSearchParams({
+    district: String(districtId),
+    page: '1',
+    pageSize: '50',
+    sort: 'start_time',
+    order: 'desc',
+  });
+
   // Result state machine — see lib/use-remote-data.ts. keepPrevious: paging/sorting
   // dims the current rows instead of flashing skeletons; stale responses are aborted.
-  const [history, retry] = useRemoteData<HistoryResponse>(`/api/dhbvn/history?${params}`, { keepPrevious: true });
+  const [history, retry] = useRemoteData<HistoryResponse>(`/api/dhbvn/history?${params}`, {
+    keepPrevious: true,
+    initialData,
+    initialKey: `/api/dhbvn/history?${defaultParams}`,
+  });
   const loading = history.status === 'loading';
   const refreshing = history.status === 'ready' && history.refreshing;
   const error = history.status === 'error' ? history.error : null;
