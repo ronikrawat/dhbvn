@@ -14,10 +14,16 @@ interface InitialDistrictSnapshot {
 }
 
 async function getInitialOutages(districtId: number): Promise<InitialDistrictSnapshot | undefined> {
+  if (process.env.NEXT_PHASE === 'phase-production-build') {
+    return undefined;
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3500);
   try {
-    const raw = await fetchAllDHBVNRawRows(String(districtId), { signal: controller.signal });
+    const raw = await fetchAllDHBVNRawRows(String(districtId), {
+      signal: controller.signal,
+      revalidateSeconds: 300,
+    });
     return {
       active: filterActiveOutages(raw),
       raw,
