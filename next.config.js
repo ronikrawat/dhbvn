@@ -28,6 +28,26 @@ const nextConfig = {
         destination: '/gurugram/history',
         permanent: true,
       },
+      {
+        source: '/gurgaon/:sector',
+        destination: '/gurugram/:sector',
+        permanent: true,
+      },
+      {
+        source: '/ballabgarh',
+        destination: '/faridabad/ballabgarh',
+        permanent: true,
+      },
+      {
+        source: '/dharuhera',
+        destination: '/rewari/dharuhera',
+        permanent: true,
+      },
+      {
+        source: '/narnaul',
+        destination: '/mahendargarh/narnaul',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
