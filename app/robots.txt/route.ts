@@ -19,6 +19,7 @@ export async function GET(request: Request) {
     '',
     'User-agent: *',
     'Allow: /',
+    'Disallow: /_vercel/',
     '',
     contentSignalLine,
     '',
