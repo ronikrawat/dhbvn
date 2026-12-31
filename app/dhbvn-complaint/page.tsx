@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Phone, MessageSquare, ShieldAlert, ArrowLeft, Zap, CheckCircle2, FileText } from 'lucide-react';
+import { Phone, MessageSquare, ShieldAlert, ArrowLeft, Zap, CheckCircle2, FileText, Mail, ExternalLink } from 'lucide-react';
 import { SITE_URL } from '@/lib/dhbvn-config';
 import { DISTRICTS } from '@/lib/district';
 import { routeForDistrictId } from '@/lib/district-slug';
@@ -9,16 +9,16 @@ import { SiteFooter } from '@/components/SiteFooter';
 const CANONICAL = `${SITE_URL}/dhbvn-complaint`;
 
 export const metadata: Metadata = {
-  title: 'DHBVN Complaint Number 1912, Status & CGRF Escalation Guide',
+  title: 'DHBVN Complaint Number 1912 – 24x7 Helpline & Status Check',
   description:
-    'Official DHBVN complaint numbers (1912, 1800-180-4334), SMS & Bijli Suvidha App steps, live outage check, and CGRF/Ombudsman escalation for South Haryana.',
+    "Find DHBVN's 24x7 electricity complaint numbers: 1912 and 1800-180-4334. Learn how to register a complaint, check its status, email DHBVN and escalate unresolved issues through CGRF.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     type: 'article',
     url: CANONICAL,
-    title: 'DHBVN Complaint Number 1912, Status & CGRF Escalation Guide',
+    title: 'DHBVN Complaint Number 1912 – 24x7 Helpline & Status Check',
     description:
-      'Step-by-step DHBVN power cut complaint registration, live feeder check, and CGRF escalation ladder for Gurugram, Faridabad, Hisar & Haryana.',
+      "Find DHBVN's 24x7 electricity complaint numbers: 1912 and 1800-180-4334. Register a complaint, check its status, email DHBVN, and escalate via CGRF.",
   },
 };
 
@@ -121,36 +121,63 @@ export default function DhbvnComplaintPage() {
         </header>
 
         {/* Section 1: Quick Helpline Strip */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-          <a
-            href="tel:1912"
-            className="p-4 rounded-sm board-panel border border-primary-500/40 bg-primary-500/10 hover:bg-primary-500/15 transition-colors"
-          >
-            <div className="flex items-center gap-2 text-primary-300 font-mono text-xs mb-1">
-              <Phone className="w-4 h-4" /> 24x7 TOLL-FREE
-            </div>
-            <p className="text-2xl font-mono font-bold text-foreground">1912</p>
-            <p className="text-xs text-neutral-400 mt-1">Tap to call for no-supply &amp; line faults</p>
-          </a>
+        <section aria-labelledby="helpline-heading" className="mb-10">
+          <h2 id="helpline-heading" className="text-xl font-display font-semibold mb-3">
+            DHBVN Electricity Complaint Helpline
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a
+              href="tel:1912"
+              className="p-4 rounded-sm board-panel border border-primary-500/40 bg-primary-500/10 hover:bg-primary-500/15 transition-colors"
+            >
+              <div className="flex items-center gap-2 text-primary-300 font-mono text-xs mb-1">
+                <Phone className="w-4 h-4" /> 24x7 TOLL-FREE
+              </div>
+              <p className="text-2xl font-mono font-bold text-foreground">1912</p>
+              <p className="text-xs text-neutral-400 mt-1">24x7 toll-free complaint helpline</p>
+            </a>
 
-          <a
-            href="tel:18001804334"
-            className="p-4 rounded-sm board-panel hover:border-neutral-700 transition-colors"
-          >
-            <div className="flex items-center gap-2 text-neutral-300 font-mono text-xs mb-1">
-              <Phone className="w-4 h-4 text-primary-400" /> ALT TOLL-FREE
-            </div>
-            <p className="text-xl font-mono font-bold text-foreground">1800-180-4334</p>
-            <p className="text-xs text-neutral-400 mt-1">Backup helpline &amp; billing grievances</p>
-          </a>
+            <a
+              href="tel:18001804334"
+              className="p-4 rounded-sm board-panel hover:border-neutral-700 transition-colors"
+            >
+              <div className="flex items-center gap-2 text-neutral-300 font-mono text-xs mb-1">
+                <Phone className="w-4 h-4 text-primary-400" /> ALT TOLL-FREE
+              </div>
+              <p className="text-xl font-mono font-bold text-foreground">1800-180-4334</p>
+              <p className="text-xs text-neutral-400 mt-1">Alternative toll-free number</p>
+            </a>
 
-          <div className="p-4 rounded-sm board-panel">
-            <div className="flex items-center gap-2 text-neutral-300 font-mono text-xs mb-1">
-              <MessageSquare className="w-4 h-4 text-emerald-400" /> SMS COMPLAINT
+            <a
+              href="mailto:1912@dhbvn.org.in"
+              className="p-4 rounded-sm board-panel hover:border-neutral-700 transition-colors"
+            >
+              <div className="flex items-center gap-2 text-neutral-300 font-mono text-xs mb-1">
+                <Mail className="w-4 h-4 text-primary-400" /> EMAIL
+              </div>
+              <p className="text-base font-mono font-bold text-foreground break-all">1912@dhbvn.org.in</p>
+              <p className="text-xs text-neutral-400 mt-1">Official complaint email</p>
+            </a>
+
+            <div className="p-4 rounded-sm board-panel">
+              <div className="flex items-center gap-2 text-neutral-300 font-mono text-xs mb-1">
+                <MessageSquare className="w-4 h-4 text-emerald-400" /> WHATSAPP / SMS
+              </div>
+              <p className="text-lg font-mono font-bold text-foreground">8813999708</p>
+              <p className="text-xs text-neutral-400 mt-1">WhatsApp · SMS: <span className="font-mono text-neutral-300">9212340005</span></p>
             </div>
-            <p className="text-xl font-mono font-bold text-foreground">9212340005</p>
-            <p className="text-xs text-neutral-400 mt-1">SMS your 10-digit Consumer Account No.</p>
           </div>
+          <p className="text-[11px] text-neutral-400 mt-2.5">
+            Contact details verified against DHBVN&apos;s published information. Source:{' '}
+            <a
+              href="https://www.dhbvn.org.in/contact-us"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary-400 underline"
+            >
+              Official DHBVN contact page
+            </a>.
+          </p>
         </section>
 
         {/* Section 2: Check Live Outage Before Complaining */}
@@ -194,6 +221,51 @@ export default function DhbvnComplaintPage() {
             </p>
             <p>
               <strong>4. Check Complaint Status:</strong> Call 1912 again and enter your docket number, or check status inside the Bijli Suvidha App / <a href="https://dhbvn.org.in" target="_blank" rel="noopener noreferrer" className="text-primary-400 underline">dhbvn.org.in</a> consumer portal.
+            </p>
+          </div>
+
+          {/* Complaint Status Check (Expanded) */}
+          <div className="p-5 rounded-sm board-panel space-y-3 text-sm text-neutral-300 leading-relaxed border border-neutral-800">
+            <h3 className="text-base font-display font-semibold text-foreground">
+              How to Check DHBVN Complaint Status Online
+            </h3>
+            <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-neutral-300">
+              <li>Register your electricity complaint through DHBVN (1912, 1800-180-4334, SMS 9212340005, or Bijli Suvidha App).</li>
+              <li>Keep the complaint acknowledgement or <strong>Case ID / docket number</strong>.</li>
+              <li>Open the official DHBVN Consumer Help System or the official status-tracking portal below.</li>
+              <li>Enter your <strong>Account Number</strong> or <strong>Case ID</strong>.</li>
+              <li>Check the current status of your complaint.</li>
+            </ol>
+            <p className="text-xs text-neutral-400">
+              Note: The official tracking process may require consumer login or account verification depending on the portal.
+            </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              <a
+                href="https://chs.dhbvn.org.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-primary-500/15 border border-primary-500/40 text-primary-300 text-xs font-mono hover:bg-primary-500/25 transition-colors"
+              >
+                Open DHBVN Consumer Help System <ExternalLink className="w-3 h-3" />
+              </a>
+              <a
+                href="https://trustbill.dhbvn.org.in/CheckStatus.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-mono transition-colors"
+              >
+                DHBVN Track Status <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+          </div>
+
+          {/* District Helpline Clarification */}
+          <div className="p-5 rounded-sm board-panel space-y-2 text-sm text-neutral-300 leading-relaxed">
+            <h3 className="text-base font-display font-semibold text-foreground">
+              Do consumers in Faridabad, Gurugram, Hisar, Sirsa, Rewari and other DHBVN districts use the same complaint number?
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+              Yes. <strong>1912</strong> and <strong>1800-180-4334</strong> are DHBVN&apos;s central 24x7 electricity complaint channels across all South Haryana districts (including Gurugram, Faridabad, Hisar, Sirsa, Rewari, Bhiwani, Fatehabad, Jind, Mahendragarh, Charkhi Dadri, Palwal, and Nuh). Local operational officers (JE, SDO, XEN) and complaint centres differ by district and division.
             </p>
           </div>
         </section>
