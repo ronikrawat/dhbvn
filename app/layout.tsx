@@ -135,6 +135,11 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="dark" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3134352375476992"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="relative z-10">
         <AnimatedSketchBackground />
