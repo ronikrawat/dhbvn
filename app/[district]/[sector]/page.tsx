@@ -111,7 +111,6 @@ export default async function SectorRoute({ params }: RouteParams) {
   const feeders = getRealFeedersForSector(sector);
   const divisions = [...new Set(feeders.map(f => f.division))];
   const subdivisions = [...new Set(feeders.map(f => f.sub_division))];
-  const substations = [...new Set(feeders.map(f => f.ss_name))];
 
   const districtRoute = routeForDistrictId(sector.districtId);
   const historyRoute = `/${sector.districtSlug}/history`;
@@ -128,43 +127,9 @@ export default async function SectorRoute({ params }: RouteParams) {
     ],
   };
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `${sector.name} ${sector.districtName} mein light kab aayegi (when will power return)?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Live DHBVN outage status for ${sector.name}, ${sector.districtName} is polled every 5 minutes above. For scheduled maintenance, the expected restoration time is shown; for unscheduled cable/transformer faults, linemen update restoration once the fault is isolated.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `Which DHBVN substation and division serves ${sector.name}, ${sector.districtName}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: substations.length > 0
-            ? `${sector.name} is served by ${substations.slice(0, 3).join(', ')} under DHBVN division(s) ${divisions.join(', ')}.`
-            : `${sector.name}, ${sector.districtName} is managed by Dakshin Haryana Bijli Vitran Nigam (DHBVN).`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `How do I report a power cut in ${sector.name}, ${sector.districtName}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Call the 24x7 DHBVN toll-free helpline 1912 or 1800-180-4334 with your 10-digit consumer account number, or escalate via our DHBVN Complaint Guide.`,
-        },
-      },
-    ],
-  };
-
   return (
     <main className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Breadcrumb */}
@@ -309,62 +274,31 @@ export default async function SectorRoute({ params }: RouteParams) {
           </section>
         )}
 
-        {/* Hinglish Quick Help & Escalation */}
-        <section className="rounded-sm board-panel p-5 mb-10">
-          <h2 className="text-lg font-display font-semibold text-foreground mb-2">
-            {sector.name} Mein Light Kab Aayegi? (Complaint &amp; Escalation)
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-neutral-300 leading-relaxed">
-            <div className="space-y-2">
-              <p>
-                <strong>1. Check Feeder vs Local Fault:</strong> Agar upar koi feeder outage active nahi hai aur sirf aapke block ya floor ki bijli gayi hai, toh yeh local transformer fuse ya meter cable fault ho sakta hai.
-              </p>
-              <p>
-                <strong>2. Call 1912 / 1800-180-4334:</strong> Apna 10-digit DHBVN Consumer Account Number ready rakhein aur complaint docket number SMS par note karein.
-              </p>
-            </div>
-            <div className="space-y-2">
-              <p>
-                <strong>3. RWA &amp; SDO Escalation:</strong> Agar 2 ghante se zyada supply restore na ho, toh {subdivisions[0] || sector.districtName} SDO (Sub-Divisional Officer) ya XEN control room ko docket number ke saath escalate karein.
-              </p>
-              <div className="pt-1 flex flex-wrap gap-2">
-                <a
-                  href="tel:1912"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary-500/20 border border-primary-500/40 text-primary-300 font-mono"
-                >
-                  <Phone className="w-3.5 h-3.5" /> Dial 1912
-                </a>
-                <Link
-                  href="/dhbvn-complaint"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-mono"
-                >
-                  Full Complaint &amp; CGRF Guide →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Sector Outage Context (AEO + Depth) */}
-        <section className="rounded-sm board-panel p-5 mb-10">
-          <h2 className="text-lg font-display font-semibold text-foreground mb-2">
-            Power Supply &amp; Outage Patterns in {sector.name}, {sector.districtName}
-          </h2>
-          <div className="space-y-2.5 text-xs text-neutral-300 leading-relaxed">
-            <p>
-              Electricity supply in <strong>{sector.name}</strong> ({sector.landmarks}) is distributed by Dakshin Haryana Bijli Vitran Nigam (DHBVN)
-              {divisions.length > 0 ? ` under the ${divisions.join(', ')} division` : ''}. Planned shutdowns are typically scheduled for preventive tree trimming, conductor stringing, and transformer oil filtration with advance restoration windows.
-            </p>
-            <p>
-              Unscheduled tripping in {sector.name} commonly occurs during summer evening AC peak demand or monsoon windstorms when 11kV jumpers, insulators, or underground cable joints trip substation breakers. You can review past breakdowns on the{' '}
-              <Link href={historyRoute} className="text-primary-400 underline">
-                {sector.districtName} Outage History archive
-              </Link>{' '}
-              or check the{' '}
-              <Link href={districtRoute} className="text-primary-400 underline">
-                full {sector.districtName} live feeder board
-              </Link>.
-            </p>
+        {/* Concise Complaint & District Navigation */}
+        <section className="rounded-sm board-panel p-4 sm:p-5 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="text-xs text-neutral-300 leading-relaxed">
+            For local faults not shown in feeder telemetry, call DHBVN <strong className="font-mono text-primary-300">1912</strong> / <strong className="font-mono text-neutral-200">1800-180-4334</strong> or review{' '}
+            <Link href={historyRoute} className="text-primary-400 underline">{sector.districtName} outage history</Link>.
+          </p>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a
+              href="tel:1912"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary-500/20 border border-primary-500/40 text-primary-300 text-xs font-mono"
+            >
+              <Phone className="w-3.5 h-3.5" /> Dial 1912
+            </a>
+            <Link
+              href="/dhbvn-complaint"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-mono"
+            >
+              Complaint &amp; Status Guide →
+            </Link>
+            <Link
+              href={districtRoute}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-mono"
+            >
+              {sector.districtName} Live Board →
+            </Link>
           </div>
         </section>
 
