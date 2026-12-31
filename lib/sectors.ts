@@ -129,7 +129,7 @@ export const WAVE1_SECTORS: SectorDef[] = [
     slug: 'sector-70',
     name: 'Sector 70',
     landmarks: 'Southern Peripheral Road (SPR), Tulip Ivory, BPTP Astaire Gardens',
-    gridNote: 'SPR developing corridor under Badshahpur subdivision; overhead 11kV feeders experience occasional weather and construction-related tripping.',
+    gridNote: 'Southern Peripheral Road (SPR) corridor under DHBVN Badshahpur division/subdivision; dedicated feeder mapping is not currently listed in our public catalog.',
     matchTokens: ['SEC-70', 'SECTOR-70', 'SECTOR 70'],
   },
   {
@@ -281,7 +281,7 @@ export const WAVE1_SECTORS: SectorDef[] = [
     slug: 'sector-56',
     name: 'Sector 56',
     landmarks: 'Rajiv Colony, Samaypur Road, Sector 56A Industrial Area',
-    gridNote: 'Mixed residential and small-scale industrial belt under Ballabgarh division.',
+    gridNote: 'Mixed residential and small-scale industrial corridor in Faridabad (Ballabgarh administrative zone); dedicated feeder mapping is not currently listed in our public catalog.',
     matchTokens: ['SEC-56', 'SECTOR-56', 'SECTOR 56'],
   },
   {
@@ -311,7 +311,7 @@ export const WAVE1_SECTORS: SectorDef[] = [
     slug: 'sector-75',
     name: 'Sector 75',
     landmarks: 'Greater Faridabad (Neharpar), BPTP Parklands, Tigaon Road',
-    gridNote: 'Greater Faridabad (G.FARIDABAD division) high-rise zone fed via Kheri Kalan & Bhopani grids.',
+    gridNote: 'Greater Faridabad (G.FARIDABAD division) residential corridor; dedicated feeder mapping is not currently listed in our public catalog.',
     matchTokens: ['SEC-75', 'SECTOR-75', 'SECTOR 75', 'NEHARPAR', 'BPTP'],
   },
   {
@@ -321,7 +321,7 @@ export const WAVE1_SECTORS: SectorDef[] = [
     slug: 'sector-77',
     name: 'Sector 77',
     landmarks: 'Greater Faridabad, KLJ Platinum, BPTP Pride',
-    gridNote: 'Neharpar residential corridor under G.FARIDABAD division; 11kV feeder upgrades ongoing for expanding high-rise load.',
+    gridNote: 'Greater Faridabad (Neharpar) residential corridor under G.FARIDABAD division; dedicated feeder mapping is not currently listed in our public catalog.',
     matchTokens: ['SEC-77', 'SECTOR-77', 'SECTOR 77', 'NEHARPAR'],
   },
   {
