@@ -3,6 +3,7 @@ import { SITE_URL } from '@/lib/dhbvn-config';
 import { District, slugFor } from '@/lib/district-slug';
 import { DHBVNData, fetchAllDHBVNRawRows, filterActiveOutages } from '@/lib/dhbvn-api';
 import { buildQuickAnswer } from '@/lib/quickAnswer';
+import { buildHindiDistrictSummary } from '@/lib/hindi-summary';
 
 interface DistrictPageProps {
   district: District;
@@ -57,6 +58,7 @@ export default async function DistrictPage({ district }: DistrictPageProps) {
   const snapshot = await getInitialOutages(district.id);
   const initialData = snapshot?.active;
   const quickAnswer = buildQuickAnswer(district.name, initialData ?? []);
+  const hindiSummary = buildHindiDistrictSummary(district.name, initialData ?? []);
   const activeAreas = snapshot ? collectUniqueAreas(snapshot.active) : [];
   const activeAreaKeys = new Set(activeAreas.map((a) => a.toLowerCase()));
   const recentAreas = snapshot ? collectUniqueAreas(snapshot.raw, activeAreaKeys) : [];
@@ -121,6 +123,18 @@ export default async function DistrictPage({ district }: DistrictPageProps) {
       </div>
 
       <OutageDashboardLoader initialDistrictId={String(district.id)} initialData={initialData} />
+
+      <section
+        lang="hi"
+        aria-label={`${hindiSummary.districtHi} बिजली कटौती जानकारी`}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6"
+      >
+        <div className="rounded-sm border border-neutral-800/80 bg-neutral-900/40 p-4 sm:p-5 space-y-1.5">
+          <h2 className="text-sm font-semibold text-neutral-200">{hindiSummary.headline}</h2>
+          <p className="text-xs text-neutral-300 leading-relaxed">{hindiSummary.statusLine}</p>
+          <p className="text-[11px] text-neutral-400">{hindiSummary.helplineLine}</p>
+        </div>
+      </section>
 
       {(activeAreas.length > 0 || recentAreas.length > 0) && (
         <section
